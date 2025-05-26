@@ -1,0 +1,39 @@
+.icon {
+    --iconSize: 15px;
+
+    @include square(var(--iconSize));
+
+    display: inline-flex;
+
+    &-social {
+        --iconSize: 82px;
+
+        @include square(var(--iconSize));
+
+        fill: #D9BFE4;
+        stroke: #000;
+        stroke-width:1px;
+        border: none;
+    }
+
+    &-store {
+        display: inline-block;
+        vertical-align: top;
+        // color: #D9BFE4;
+        height: 68px;
+        width: 200px;
+        // background-color: var(--color-violet);
+        // color: var(--color-text);
+        // fill:var(--color-violet);
+        // border: none;
+        fill: #D9BFE4;
+        stroke: #000;
+        stroke-width:1px;
+
+        svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+    }
+}

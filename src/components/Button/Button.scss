@@ -1,0 +1,66 @@
+.button {
+    @include flex-center(true);
+
+    column-gap: 8px;
+    font-weight: 600;
+    user-select: none;
+    border: var(--border);
+    cursor: pointer;
+
+    &__main {
+        background-color: var(--color-orange);
+        border-radius:var(--border-radius-xs);
+        font-size: fluid(18, 16);
+        width: fluid(420, 268);
+        height: fluid(94, 70);
+        display: flex;
+
+        @include flex-center;
+
+        @include hover {
+            background-color: var(--color-orange-accent);
+            color: var(--color-text);
+        }
+
+        &-card {
+            width: 100%;
+        }
+    }
+
+    &__yellow {
+        background-color: var(--color-yellow);
+        border-radius:var(--border-radius-xxxs);
+        font-size: 16px;
+
+        @include hover {
+            background-color: var(--color-yellow-accent);
+            color: var(--color-text);
+        }
+    }
+
+    &__orange-free {
+        background-color: var(--color-orange);
+        border-radius:var(--border-radius-xs);
+        font-size: fluid(18, 16);
+
+        @include hover {
+            background-color: var(--color-orange-accent);
+            color: var(--color-text);
+        }
+    }
+
+    &__violet {
+        background-color: var(--color-violet);
+        border-radius:var(--border-radius-xs);
+        font-size: fluid(18, 16);
+
+        @include hover {
+            background-color: var(--color-violet-accent);
+            color: var(--color-text);
+        }
+    }
+
+    &:active {
+        scale: 1.05;
+    }
+}

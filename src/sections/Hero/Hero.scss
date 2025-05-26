@@ -1,0 +1,133 @@
+.hero {
+    margin-top: fluid(60, 16);
+    display: flex;
+    flex-direction: column;
+    // flex-direction: row;
+    align-items: flex-start;
+    // padding: 100px 0;
+    justify-content: center;
+    // gap: 80px;
+    position: relative;
+    padding:  var(--section-padding-y) 0;
+
+    &__wrapper {
+        width: 380px;
+        height: 218px;
+        // display: flex;
+        // justify-content: flex-start;
+        flex-shrink: 0;
+        overflow: hidden;
+        border-radius: var(--border-radius-hero);
+
+        &-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    }
+
+    &__content {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        // max-width: 700px;
+        text-align: left;
+    }
+
+    &__title {
+        display: flex;
+        flex-direction: column;
+        margin-top: -75px;
+        margin-bottom: fluid(80,12);
+    }
+
+    &__h1 {
+        font-size: fluid(71, 24);
+        font-weight: 600;
+        line-height: 1.2;
+    }
+
+    &__text {
+        font-size: fluid(20, 14);
+        text-align: center;
+        margin-bottom: fluid(40,12);
+    }
+
+    &__bottom {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+
+        
+    }
+}
+
+.line {
+    display: block;
+    white-space: pre-wrap;
+
+    &__1 {
+        margin-left: 300px;
+        display: flex;
+        flex-direction: row;
+        gap: 15px;
+        align-items: center;
+
+        &-keyword {
+            flex-shrink: 0;
+        }
+
+        &-arrow-right {
+            width: 102px;
+            height: 46px;
+            display: inline-block;
+            align-items: center;
+            flex-shrink: 0;
+
+        }
+
+        &-explanation {
+            align-items: center;
+            display: inline-flex;
+            font-size: fluid(18, 14);
+            line-height: 1.2;
+            height: 1.2em;
+
+        }
+    }
+
+    &__3 {
+
+        display: block;
+
+        &-bg {
+            position: relative;
+            margin-left: 10px;
+            background-color: var(--color-violet);
+            padding: 6px 10px;
+            border-radius: var(--border-radius-xs);
+            // left: 100%;
+            white-space: nowrap;
+        }
+
+        &-arrow {
+            position: absolute;
+            // bottom: -70px;
+            bottom:fluid(280, 120);
+            right: fluid(170, 40);
+            width: fluid(120, 40);
+            display: flex;
+            justify-content: center;
+            background-color: var(--color-orange);
+            padding: 6px 10px;
+            border-radius: var(--border-radius-l);
+
+            img {
+                width: fluid(27, 12);
+            }
+        }
+
+    }
+
+}

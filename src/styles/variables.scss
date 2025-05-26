@@ -1,0 +1,41 @@
+:root {
+    --color-bg: #F5F5F5;
+    --color-text: #000000;
+
+    --color-yellow: #F0F1A5;
+    --color-yellow-accent: #FCCA5A;
+
+    --color-violet: #D9BFE4;
+    --color-violet-accent: #BE8AD4;
+    --color-violet-accent-text: #A446CC;
+
+    --color-orange: #EEA489;
+    --color-orange-accent: #ED7E55;
+    --color-orange-accent-text: #EB5822;
+
+    --border: 1px solid rgb(0, 0, 0);
+
+
+    --border-radius-hero: 134px;
+    --border-radius-l: 100px;
+    --border-radius-m: 90px;
+    --border-radius-s: 70px;
+    --border-radius-xs: 60px;
+    --border-radius-xxs: 50px;
+    --border-radius-xxxs: 20px;
+    --border-radius-xxxxs: 10px;
+
+    --font-family-base: 'Montserrat', san-serif;
+
+    --container-width: #{fluid-to-laptop(
+        $container-desktop-width, 
+        $container-laptop-width
+    )};
+
+    --container-padding-x: 12px;
+
+    --section-padding-y: #{fluid(60, 25)};
+
+    --transition-duration: 0.2s;
+    --transition-duration-longer: 0.4s;
+}
