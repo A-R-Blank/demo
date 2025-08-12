@@ -1,0 +1,70 @@
+// sections/Problem.scss
+.problem {
+    // Основная сетка секции
+    &__header {
+      display: grid;
+      grid-template-columns: 55% 45%;
+      gap: 60px;
+      
+      // Адаптив для мобильных устройств
+      @include mobile {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+    }
+  
+    &__content {
+      display: grid;
+      grid-template-columns: 55% 45%;
+      gap: 60px;
+      align-items: start;
+      
+      @include mobile {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+    }
+  
+    // Стили для текстовых элементов
+    &__text {
+      font-size: fluid(20, 16);
+      line-height: 1.6;
+      
+      p:not(:last-child) {
+        margin-bottom: 1.5em;
+      }
+    }
+  
+    // Стили для изображения
+    &__image {
+      background-image: url('@/assets/images/section_second.png');
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: contain;
+      min-height: 320px;
+      
+      @include mobile {
+        min-height: 200px;
+        order: -1; // Изображение перед текстом на мобильных
+      }
+    }
+  
+    // Стили для выделенных элементов
+    &__highlight {
+      color: var(--color-orange-accent-text);
+      font-weight: 600;
+    }
+  
+    // Переопределение базовых стилей Section
+    .section {
+      &__title {
+        font-weight: 600;
+        margin-bottom: 0;
+      }
+  
+      &__description {
+        font-weight: 500;
+        align-self: center;
+      }
+    }
+  }

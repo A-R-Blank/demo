@@ -1,0 +1,234 @@
+// src/sections/HowItWorks/HowIt-Works.scss
+.how-it-works {
+    // Стили, специфичные для секции "Как это работает?"
+  
+    // Стили для заголовка секции (если нужно переопределить стили из Section)
+    // &__title {
+    //   // ...
+    // }
+  
+    // Основной контейнер для шагов
+    &__body {
+      display: flex;
+      flex-direction: column;
+      // gap: 130px; // Отступ между блоками, лучше задавать в каждом .how-it-works__block
+    }
+  
+    // Блок для каждого шага
+    &__block {
+      display: flex;
+      flex-direction: row;
+      gap: 130px; // Отступ между экраном и описанием
+      margin-bottom: 130px; // Отступ снизу между блоками
+  
+      // Последний блок без отступа снизу
+      &:last-child {
+        margin-bottom: 0;
+      }
+  
+      // Специфичные фоны для блоков
+      &-bg-one {
+        z-index: -1;
+        // background: url('work_one.svg'); // Путь к SVG
+        background-image: url('../../assets/images/work_one.svg'); // Используем background-image
+        background-repeat: no-repeat;
+        background-position: 10px 80px;
+        background-size: cover;
+      }
+  
+      &-bg-three {
+        // z-index: -1;
+        // background: url('../../assets/images/thirdblock.svg');
+        background-image: url('../../assets/images/thirdblock.svg'); // Используем background-image
+        background-repeat: no-repeat;
+        // background-position: 10px 80px;
+        background-size: cover;
+      }
+    }
+  
+    // Детали шага (заголовок, номер, изображение, маркеты) для шага 1
+    &__step-details {
+      display: flex;
+      flex-direction: column;
+      gap: 20px; // Отступ между элементами
+      position: relative; // Для позиционирования маркетов
+    }
+  
+    // Нижняя часть шага (шаг 2)
+    &__step-bottom {
+      width: 100%; // Занимаем всю ширину
+      // display: flex;
+      // flex-direction: column;
+      // gap: 20px; // Отступ между header и screens
+    }
+  
+    // Центральная часть шага (шаг 3)
+    &__step-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center; // Центрируем по горизонтали
+      width: 100%; // Занимаем всю ширину
+      // gap: 20px; // Отступ между header и screens
+    }
+  
+    // Заголовок шага (номер + текст)
+    &__step-header {
+      display: flex;
+      flex-direction: row;
+      justify-content: center; // Центрируем по горизонтали внутри блока
+      align-items: center;
+      gap: 20px; // Отступ между номером и текстом
+  
+      // Для шагов 2 и 3
+      .how-it-works__step-bottom &,
+      .how-it-works__step-center & {
+        padding-block: var(--container-padding-x); // Отступы сверху и снизу
+        margin-left: 2px; // Небольшой отступ слева
+        // justify-content: flex-start; // Выравнивание по левому краю, если нужно
+      }
+    }
+  
+    // Номер шага
+    &__step-number {
+      display: flex;
+      flex-shrink: 0;
+      justify-content: center;
+      align-items: center;
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background-color: var(--color-orange);
+      font-size: 24px;
+      font-weight: 600;
+    }
+  
+    // Текст заголовка шага
+    &__step-title {
+      font-weight: 600;
+      margin: 0; // Убираем дефолтные margin у h5
+      text-align: left; // Выравнивание текста по левому краю
+    }
+  
+    // Изображение приложения (для шага 1)
+    &__app-image {
+      width: 420px;
+      height: 280px;
+      position: relative;
+      left: 110px; // Смещение вправо
+      // background-image: url('../../assets/images/work_one.png');
+      background-image: url('../../assets/images/work_one.png'); // Используем background-image
+      background-repeat: no-repeat;
+      background-position: 0 0;
+      background-size: contain;
+    }
+  
+    // Ссылки на маркеты (для шага 1)
+    &__app-stores {
+      display: flex;
+      flex-direction: column;
+      // column-gap: fluid(20, 8); // Лучше использовать gap
+      gap: 15px; // Отступ между ссылками
+      position: relative;
+      top: -115px; // Смещение вверх
+      // Выравнивание по левому краю, так как .how-it-works__step-details это flex-column
+      align-self: flex-start;
+    }
+  
+    // Контейнер для экранов (шаги 2 и 3)
+    &__screens {
+      display: flex;
+      flex-direction: row;
+      align-items: center; // Центрируем по горизонтали
+      gap: 20px; // Отступ между экранами и описанием
+  
+      // Текст под экранами (например, "чтобы начать...")
+      & > p {
+        margin: 0; // Убираем дефолтные margin у <p>
+        text-align: center; // Центрируем текст
+      }
+    }
+  
+    // Стили для оверлея экрана (если нужно отличие от обычного .screen)
+    .screen--overlay {
+      // Можно добавить специфичные стили, например, изменить размер или позиционирование
+      // width: 200px; // Пример
+      // height: 400px; // Пример
+      // top: 20px; // Пример смещения
+      // left: 20px; // Пример смещения
+    }
+  }
+  
+  // Адаптация для планшетов и мобильных устройств
+  @include tablet {
+    .how-it-works {
+      &__block {
+        flex-direction: column; // Располагаем элементы друг под другом
+        align-items: center; // Центрируем по горизонтали
+        gap: 60px; // Уменьшаем отступ между элементами
+        margin-bottom: 100px; // Уменьшаем отступ снизу
+      }
+  
+      &__step-header {
+        // Для шагов 2 и 3
+        .how-it-works__step-bottom &,
+        .how-it-works__step-center & {
+          padding-block: 20px; // Уменьшаем отступы
+          margin-left: 0; // Убираем смещение слева
+        }
+      }
+  
+      &__app-image {
+        left: 0; // Убираем смещение вправо
+        width: 100%; // Занимаем всю ширину контейнера
+        max-width: 420px; // Ограничиваем максимальную ширину
+        height: auto; // Сохраняем пропорции
+        // height: 200px; // Пример фиксированной высоты
+      }
+  
+      &__app-stores {
+        top: 0; // Убираем смещение вверх
+        align-self: center; // Центрируем по горизонтали
+      }
+    }
+  }
+  
+  @include mobile {
+    .how-it-works {
+      &__block {
+        gap: 40px; // Еще меньше отступ между элементами
+        margin-bottom: 80px; // Еще меньше отступ снизу
+      }
+  
+      &__step-header {
+        flex-direction: column; // Располагаем номер и текст друг под другом
+        gap: 10px; // Меньше отступ между номером и текстом
+        text-align: center; // Центрируем текст
+  
+        // Для шагов 2 и 3
+        .how-it-works__step-bottom &,
+        .how-it-works__step-center & {
+          padding-block: 15px; // Еще меньше отступы
+        }
+      }
+  
+      &__step-number {
+        width: 60px; // Уменьшаем размер номера
+        height: 60px;
+        font-size: 20px; // Уменьшаем размер шрифта
+      }
+  
+      &__app-image {
+        width: 100%; // Занимаем всю ширину
+        max-width: 300px; // Ограничиваем максимальную ширину
+        // height: 150px; // Пример фиксированной высоты
+      }
+  
+      &__app-stores {
+        gap: 10px; // Меньше отступ между ссылками
+      }
+  
+      &__screens {
+        gap: 15px; // Меньше отступ между экранами и описанием
+      }
+    }
+  }

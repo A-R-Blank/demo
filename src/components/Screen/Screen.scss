@@ -1,0 +1,158 @@
+// src/components/Screen/Screen.scss
+.screen {
+	// Базовые стили экрана телефона
+	width: 264px; // Ширина экрана
+	height: 606px; // Высота экрана
+	padding: 60px 20px; // Внутренние отступы
+	border: 8px solid; // Толстая рамка
+	border-radius: 5.44px; // Скругление углов рамки
+	background-color: var(--color-bg); // Цвет фона экрана
+	display: flex;
+	flex-direction: column;
+	// align-items: center; // Центрируем по горизонтали, если нужно
+	position: relative; // Для позиционирования фона и оверлея
+	z-index: 10; // Устанавливаем z-index
+  
+	// Модификаторы цвета рамки (можно расширить)
+	// &--border-orange {
+	//   border-color: var(--color-orange); // Пример, если переменная будет определена
+	// }
+	// &--border-gray {
+	//   border-color: #E5E1DD; // Пример серого цвета из .record-btn
+	// }
+  
+	// Модификатор для выравнивания содержимого внизу
+	&--content-end {
+	  justify-content: flex-end; // Прижимаем содержимое вниз
+	  .screen__content {
+		justify-content: flex-end; // Прижимаем содержимое внутри .screen__content вниз
+	  }
+	}
+  
+	// Модификатор, если есть перекрывающий контент
+	&--with-overlay {
+	  // Можно добавить стили, если нужно изменить внешний вид при наличии оверлея
+	}
+  
+	// Основное содержимое экрана
+	&__content {
+	  display: flex;
+	  flex-direction: column;
+	  height: 100%; // Занимаем всю высоту экрана
+	  // justify-content: space-between; // Распределяем содержимое по вертикали
+	}
+  
+	// Текст на экране
+	&__text {
+	  color: rgb(0, 0, 0);
+	  font-family: Montserrat; // Убедиться, что шрифт подключен
+	  font-size: 15.01px;
+	  font-weight: 600;
+	  line-height: 150%;
+	  letter-spacing: 0%;
+	  text-align: left;
+	  margin-bottom: 60px; // Отступ снизу
+	  flex-grow: 1; // Позволяем тексту расти и занимать доступное пространство
+	  // overflow-y: auto; // Добавить прокрутку, если текст слишком длинный (опционально)
+	}
+  
+	// Обертка для нижнего контента и кнопки записи
+	&__actions {
+	  display: flex;
+	  flex-direction: column;
+	  align-items: center; // Центрируем по горизонтали
+	  gap: 40px; // Отступ между элементами
+	  margin-top: auto; // Прижимаем вниз
+	}
+  
+	// Нижний текст (например, инструкции)
+	&__bottom-text {
+	  // Обертка для текста в .mobile__wrapper из оригинала
+	  padding: 6px;
+	  border-radius: 15.8px;
+	  background: rgb(229, 225, 221); // Цвет фона "обертки"
+	  width: 100%; // Занимаем всю ширину экрана
+	  text-align: center; // Центрируем текст внутри
+  
+	  // Текст внутри "обертки"
+	  & > * { // Применяем стили ко всем дочерним элементам, если это просто текст
+		// Можно также создать отдельный элемент, например, .screen__bottom-text-content
+		border-radius: 15.8px;
+		color: rgb(0, 0, 0);
+		font-family: Montserrat;
+		font-size: 12.01px;
+		font-weight: 400;
+		line-height: 150%;
+		letter-spacing: 0%;
+		text-align: center;
+		margin: 0; // Убираем дефолтные margin у <p>
+	  }
+	}
+  
+	// Перекрывающий контент (например, второй экран поверх)
+	&__overlay {
+	  position: absolute;
+	  top: 0;
+	  left: 0;
+	  width: 100%;
+	  height: 100%;
+	  // z-index будет управляться порядком в DOM, но можно задать явно
+	  // z-index: 5;
+	  pointer-events: none; // Позволяем кликам проходить через оверлей, если нужно
+	  // Если оверлей это другой Screen, его стили будут применяться оттуда
+	}
+  
+	// Фоновое изображение
+	&__background {
+	  position: absolute;
+	  top: 0;
+	  left: 0;
+	  width: 100%;
+	  height: 100%;
+	  background-repeat: no-repeat;
+	  background-position: center;
+	  background-size: cover;
+	  // z-index должен быть меньше, чем у содержимого
+	  z-index: -1;
+	  pointer-events: none; // Фон не интерактивен
+	  border-radius: calc(5.44px - 2px); // Немного меньше, чем border-radius экрана, чтобы не вылезать
+	}
+  
+	// Кнопка записи (переиспользуем существующий класс .record-btn)
+	&__record-btn {
+	  // Стили для кнопки записи будут унаследованы из .record-btn
+	  // display: flex;
+	  // flex-shrink: 0;
+	  // width: 48px;
+	  // height: 48px;
+	  // border-radius: 50%;
+	  // border: 12px solid #E5E1DD;
+	  // background-color: var(--color-orange);
+	}
+  }
+  
+  // Стили для кнопки записи (переиспользуем существующий класс)
+  .record-btn {
+	display: flex;
+	flex-shrink: 0;
+	width: 48px;
+	height: 48px;
+	border-radius: 50%;
+	border: 12px solid #E5E1DD; // Цвет рамки кнопки
+	background-color: var(--color-orange); // Цвет фона кнопки
+	// Можно добавить анимацию пульсации или тени для эффекта "активности"
+	// animation: pulse 2s infinite;
+  }
+  
+  // Пример анимации пульсации (опционально)
+  // @keyframes pulse {
+  //   0% {
+  //     box-shadow: 0 0 0 0 rgba(238, 164, 137, 0.7); // var(--color-orange) с прозрачностью
+  //   }
+  //   70% {
+  //     box-shadow: 0 0 0 10px rgba(238, 164, 137, 0); // Расширяемая тень
+  //   }
+  //   100% {
+  //     box-shadow: 0 0 0 0 rgba(238, 164, 137, 0);
+  //   }
+  // }

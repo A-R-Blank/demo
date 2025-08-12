@@ -1,0 +1,90 @@
+// src/components/UniversalCard/Universal-card.scss
+.card {
+	// Базовые стили карточки
+	display: flex;
+	flex-direction: column;
+	padding: 30px;
+	border-radius: var(--border-radius-xxs);
+	gap: 30px;
+	background-color: var(--color-bg); // Или другой цвет по умолчанию
+	flex: 1 1 calc(33.33% - 14px); // По умолчанию для 3 колонок
+	min-width: 250px; // Минимальная ширина
+	// height: 380px; // Фиксированная высота, можно сделать более гибкой
+
+	// Модификаторы
+	&--bordered {
+		border: var(--border);
+	}
+
+	&--default {
+
+		// Стили по умолчанию уже заданы выше
+		.card__title {
+			margin-bottom: auto;
+			// font-weight: 600; // Пример, если нужно
+		}
+
+		.card__text {
+			font-size: 16px;
+			font-weight: 400;
+		}
+	}
+
+	&--link {
+		// Наследуем стили default
+		@extend .card--default;
+
+		// Дополнительные стили для карточек со ссылкой
+		.card__link {
+			// Стили для ссылки внутри карточки
+			border: var(--border);
+			border-radius: var(--border-radius-xxxs);
+			background-color: var(--color-yellow); // Или другой цвет
+			text-align: center;
+			font-weight: 600;
+			display: inline-block;
+			padding: 10px 15px; // Пример
+			text-decoration: none;
+			color: var(--color-text);
+			transition: background-color var(--transition-duration) ease; // Пример
+
+			&:hover {
+				background-color: var(--color-yellow-accent); // Пример
+				color: var(--color-text); // Убедиться, что цвет текста не меняется нежелательно
+			}
+		}
+	}
+
+	// Элементы (по БЭМ)
+	&__title {
+		// Базовые стили заголовка карточки
+		// font-weight: 600; // Пример
+		margin: 0 0 10px 0; // Пример отступов
+	}
+
+	&__text {
+		// Базовые стили текста карточки
+		// font-size: 16px; // Пример
+		// font-weight: 400; // Пример
+		margin: 0 0 10px 0; // Пример отступов
+		flex-grow: 1; // Чтобы текст занимал доступное пространство
+	}
+
+	&__link {
+		// Базовые стили ссылки в карточке
+		// text-decoration: none;
+		// font-weight: 600; // Пример
+		// margin-top: auto; // Чтобы ссылка была внизу
+		// &:hover {
+		//   text-decoration: underline; // Пример
+		// }
+		margin-top: auto; // Прижимаем ссылку вниз
+	}
+}
+
+// Адаптивность для карточек (можно вынести в глобальные стили или оставить здесь)
+// @media (max-width: 768px) {
+//   .universal-card {
+//     flex: 1 1 100%; // 1 карточка в строку на мобильных
+//   }
+// }

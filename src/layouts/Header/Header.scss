@@ -1,20 +1,20 @@
 .header {
     padding-block: fluid(60, 10);
-    position: sticky;
+    // position: sticky;
     z-index: 100;
     top: 0;
     width: 100%;
     border-bottom: var(--border) solid transparent;
     animation-name: scrolling-header;
     animation-fill-mode: both;
-    animation-timeline: scroll();
+    // animation-timeline: scroll();
     animation-range: 0 100px;
 
     @keyframes scrolling-header {
         to {
             padding-block: 10px;
-            background-color: var(--color-yellow);
-            border-color: var(--color-orange-accent);
+            // background-color: var(--color-yellow);
+            // border-color: var(--color-orange-accent);
         }
     }
 

@@ -7,7 +7,9 @@
     input,
     textarea {
         width: 100%;
-        padding: 30px, 40px;
+        // padding: 30px 40px;
+        padding-block: 30px; // Вертикальный padding
+        padding-inline: 50px; // Горизонтальный padding (увеличен, чтобы избежать обрезки)
         border-radius: 60px;
         border: none;
         font-size: 16px;
@@ -17,7 +19,7 @@
         transition: all .3s ease;
 
         &::placeholder {
-            padding-left: 40px;
+            padding-left: 0;
         }
 
 
@@ -30,10 +32,10 @@
     textarea {
         height: 280px;
         resize: none;
-        padding-top: 10px;
+        padding-top: 20px;
 
         &::placeholder {
-            transform: translateY(30px);
+            transform: translateY(0);
         }
     }
 

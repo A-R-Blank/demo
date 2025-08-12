@@ -1,0 +1,142 @@
+// src/components/BannerCard/BannerCard.scss
+.banner-card {
+	// Базовые стили карточки
+	margin-bottom: fluid(120, 50); // Отступ снизу, можно перенести в секцию
+	border-radius: var(--border-radius-xs); // Базовый радиус скругления
+	padding: fluid(60, 40); // Внутренние отступы
+	display: flex;
+	flex-direction: column;
+	// justify-content: space-between; // Не обязательно, зависит от контента
+	align-items: stretch; // Растягиваем на всю ширину
+	flex-wrap: wrap; // Позволяем перенос
+	gap: 100px; // Отступ между текстом и изображением
+  
+	// Модификаторы фона (можно расширить)
+	&--bg-violet {
+	  background-color: var(--color-violet);
+	}
+  
+	&--bg-yellow {
+	  background-color: var(--color-yellow);
+	}
+  
+	// Модификатор для изображения слева
+	&--image-left {
+	  .banner-card__body {
+		flex-direction: row-reverse; // Меняем порядок
+	  }
+	}
+  
+	// Обертка для контента и изображения
+	&__body {
+	  display: flex;
+	  flex-direction: row; // По умолчанию изображение справа
+	  justify-content: space-between;
+	  align-items: stretch;
+	  flex-wrap: wrap;
+	  gap: 100px; // Отступ между текстом и изображением
+	  width: 100%; // Занимаем всю ширину
+  
+	  // Адаптация для планшетов
+	  @include tablet {
+		gap: 60px; // Уменьшаем отступ
+	  }
+  
+	  // Адаптация для мобильных
+	  @include mobile {
+		flex-direction: column; // Текст и изображение друг под другом
+		align-items: center; // Центрируем по горизонтали
+		gap: 40px; // Еще меньше отступ
+	  }
+	}
+  
+	// Контент (текст, заголовки, кнопки)
+	&__content {
+	  flex: 1 1 400px; // Занимает доступное пространство, но не меньше 400px
+	  display: flex;
+	  flex-direction: column;
+	  min-width: 300px; // Минимальная ширина на маленьких экранах
+  
+	  // Адаптация для мобильных
+	  @include mobile {
+		min-width: unset; // Убираем минимальную ширину
+		width: 100%; // Занимаем всю ширину контейнера
+		align-items: center; // Центрируем текст
+		text-align: center; // Центрируем текст
+	  }
+	}
+  
+	// Изображение
+	&__image {
+	  // flex: 0 0 auto; // Не растягиваем, размер определяется width/height
+	  border-radius: var(--border-radius-xs); // Скругление углов
+	  background-repeat: no-repeat;
+	  background-position: center;
+	  background-size: cover;
+	  align-self: center; // Центрируем по вертикали внутри .banner-card__body
+	  // Ширина и высота должны задаваться через классы или пропсы imageClassName
+	  // Пример базовых размеров (лучше задавать в конкретных секциях):
+	  // width: 360px;
+	  // height: 440px;
+  
+	  // Адаптация для мобильных
+	  @include mobile {
+		// width: 100%; // Занимаем всю ширину
+		// height: 300px; // Фиксированная высота или auto
+		max-width: 100%; // Не вылезать за границы контейнера
+		height: auto; // Сохранять пропорции
+		// min-height: 250px; // Минимальная высота
+	  }
+	}
+  
+	// --- Элементы контента ---
+	&__title {
+	  // Базовые стили заголовка h3
+	  // margin-bottom: auto; // Отправляем вверх, можно управлять через gap
+	  margin-top: 0; // Убираем верхний margin по умолчанию
+	  margin-bottom: 20px; // Отступ снизу
+  
+	  // Адаптация для мобильных
+	  @include mobile {
+		margin-bottom: 15px; // Меньше отступ
+	  }
+	}
+  
+	&__subtitle {
+	  // Базовые стили подзаголовка h5
+	  margin-top: 0; // Убираем верхний margin по умолчанию
+	  margin-bottom: 20px; // Отступ снизу
+  
+	  // Адаптация для мобильных
+	  @include mobile {
+		margin-bottom: 15px; // Меньше отступ
+	  }
+	}
+  
+	&__text {
+	  // Базовые стили текста p
+	  margin-top: 0; // Убираем верхний margin по умолчанию
+	  margin-bottom: 30px; // Отступ снизу перед кнопками/иконками
+  
+	  // Адаптация для мобильных
+	  @include mobile {
+		margin-bottom: 20px; // Меньше отступ
+	  }
+	}
+  
+	&__actions {
+	  // Обертка для кнопок, иконок и т.д.
+	  margin-top: auto; // Прижимаем вниз контента
+	  display: flex;
+	  flex-wrap: wrap;
+	  gap: 20px; // Отступ между элементами
+	  align-items: center;
+	  justify-content: center; // По умолчанию слева
+  
+	  // Адаптация для мобильных
+	  @include mobile {
+		justify-content: center; // Центрируем на мобильных
+	  }
+	}
+  }
+

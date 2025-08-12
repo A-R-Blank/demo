@@ -17,9 +17,9 @@ const Hero = () => {
                         </span>
                         <span className="line__1-explanation">Используя возможности <br />искусственного интеллекта</span>
                     </span>
-                    <span className="line line__2 hero__h1">глухим и слышащим общаться</span>
+                    <span className="line line__2 hero__h1"> глухим и слышащим общаться</span>
                     <span className="line line__3 hero__h1">и
-                        <span className='line__3-bg'>понимать друг друга?</span>
+                        <span className='line__3-bg'> понимать друг друга?</span>
                         <div className="line__3-arrow">
                             <img src="arrow.svg" alt="" />
                         </div>

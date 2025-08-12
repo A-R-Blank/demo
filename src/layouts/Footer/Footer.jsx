@@ -22,10 +22,10 @@ const Footer = () => {
                 <div className="footer__column">
                     <h3 className='footer__column-title'>Для связи</h3>
                     <a 
-                        href="mailto:support@dialog.com "
+                        href="mailto:lad-academy@lad24.ru"
                         className='footer__column-text'
                     >
-                        support@dialog.com 
+                        lad-academy@lad24.ru
                     </a>
                     <div className="footer__contact-social">
                         <a href="/"><img src="tg.png" alt="" height={82} width={82}/></a>

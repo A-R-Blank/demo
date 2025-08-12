@@ -1,0 +1,40 @@
+// src/sections/ProductOffer/ProductOffer.scss
+.product-offer {
+	// Стили, специфичные для секции ProductOffer
+
+	// Если отступ margin-bottom задается в BannerCard, можно убрать отсюда
+	// margin-bottom: fluid(120, 50);
+
+	// Стили для карточки в этой секции
+	&__card {
+		// background-color наследуется от .banner-card--bg-violet
+		// border-radius наследуется от .banner-card
+		// padding наследуется от .banner-card
+		// gap наследуется от .banner-card
+
+		// Можно переопределить стили BannerCard, если нужно
+		// gap: 120px; // Пример изменения отступа
+	}
+
+	// Стили для изображения в этой секции
+	&__image {
+		// Ширина и высота, специфичные для этой секции
+		width: 360px;
+		height: 440px;
+		// background-image: url('../../assets/images/product_offer.png'); // Задается через пропс
+		// background-repeat: no-repeat;
+		// background-position: center;
+		// background-size: cover; // Или contain, если нужно показать всё изображение
+		border-radius: var(--border-radius-xs); // Скругление углов изображения
+		align-self: center; // Центрирование изображения по вертикали внутри flex-контейнера
+
+
+		// Адаптация для мобильных
+		@include mobile {
+			// width и height уже адаптируются в BannerCard.scss,
+			// но можно добавить специфичные стили
+			// width: 100%;
+			// height: 350px; // Пример
+		}
+	}
+}

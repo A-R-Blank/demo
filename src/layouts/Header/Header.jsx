@@ -9,19 +9,19 @@ const Header = (props) => {
     const menuItem = [
         {
             label: 'Что мы предлагаем?',
-            href:'/',
+            href:'#product-offer',
         },
-        {
-            label: 'Как это работает?',
-            href:'/',
-        },
-        {
-            label: 'Попробовать прототип',
-            href:'/',
-        },
+        // {
+        //     label: 'Как это работает?',
+        //     href:'/',
+        // },
+        // {
+        //     label: 'Попробовать прототип',
+        //     href:'/',
+        // },
         {
             label: 'Контакты',
-            href:'/',
+            href:'#contact',
         },
     ]
    
