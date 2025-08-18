@@ -23,11 +23,12 @@
 		// Базовая сетка для двух колонок: заголовок слева, описание справа
 		display: grid;
 		// Пример пропорций
-		grid-template-columns: 55% 45%;
+		// grid-template-columns: 55% 45%;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 		gap: 60px; // Расстояние между колонками
   
 		// Адаптация для мобильных устройств
-		@include mobile {
+		@include tablet {
 		  // На мобильных - одна колонка
 		  grid-template-columns: 1fr;
 		  // Уменьшаем gap на мобильных

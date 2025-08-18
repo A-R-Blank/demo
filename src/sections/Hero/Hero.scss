@@ -126,6 +126,10 @@
             img {
                 width: fluid(27, 12);
             }
+
+            @include mobile {
+                
+            }
         }
 
     }
