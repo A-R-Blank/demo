@@ -1,7 +1,6 @@
-// src/sections/UseCases/UseCases.jsx
 import Section from '@/layouts/Section';
 import Card from '@/components/Card';
-import './UseCases.scss'; // Создай этот файл для специфичных стилей
+import './UseCases.scss'; 
 
 const UseCases = () => {
   const cardData = [
@@ -34,21 +33,20 @@ const UseCases = () => {
 
   return (
     <Section
-      className="use-cases" // Класс для стилизации секции
-      ariaLabel="Где использовать?" // ARIA-метка
-      title={sectionTitle} // Заголовок
-      description={sectionDescription} // Описание
-      layout="twoColumns" // Используем layout для двух колонок (заголовок/описание)
+      className="use-cases" 
+      ariaLabel="Где использовать?" 
+      title={sectionTitle} 
+      description={sectionDescription} 
+      layout="twoColumns" 
     >
-      {/* Контейнер для карточек */}
       <div className="use-cases__cards">
         {cardData.map((item) => (
           <Card
             key={item.id}
-            className="use-cases__card" // Специфичный класс для карточек в этой секции
+            className="use-cases__card"
             title={item.title}
             text={item.text}
-            variant="default" // Используем вариант без ссылки
+            variant="default" 
             isBordered={true}
           />
         ))}

@@ -1,4 +1,3 @@
-// sections/Problem.jsx
 import Section from '@/layouts/Section';
 import './Problem.scss';
 
@@ -23,7 +22,7 @@ const Problem = () => {
             // 7. className для корневого элемента секции (для стилей .problem-section)
             className="problem"
         >
-            {/* 8. Содержимое children - без изменений, хорошо структурировано */}
+            {/* 8. Содержимое children */}
             <div className="problem__content">
                 <div className="problem__text">
                     <p>Если слышащие спокойно могут полагаться на слух почти в любой ситуации, глухие могут компенсировать недостаток слуха, опираясь на зрительное восприятие. </p>

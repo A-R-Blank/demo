@@ -20,12 +20,12 @@ export default function () {
       <Problem />
       <Solutions />
       <ProductOffer />
-      {/* <TargetAudience /> */}
+      <TargetAudience />
       {/* <HowItWorks /> */}
-      {/* <UseCases /> */}
-      {/* <Benefits /> */}
-      {/* <SocialMedia /> */}
-      {/* <ContactFormSection /> */}
+      <UseCases />
+      <Benefits />
+      <SocialMedia />
+      <ContactFormSection />
     </>
   )
 }

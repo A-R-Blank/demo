@@ -1,4 +1,3 @@
-// src/sections/ContactFormSection/ContactFormSection.jsx
 import Section from '@/layouts/Section'
 import ContactForm from '@/components/ContactForm'
 import './ContactFormSection.scss'
@@ -19,9 +18,9 @@ const ContactFormSection = () => {
 
   return (
     <Section
-      className="contact-form-section" 
+      className="contact-form-section"
       ariaLabel="Контактная форма"
-      title={sectionTitle} 
+      title={sectionTitle}
       description={sectionDescription}
       layout="twoColumns"
       id="contact"

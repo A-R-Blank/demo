@@ -1,7 +1,6 @@
-// src/sections/TargetAudience/TargetAudience.jsx
 import Section from '@/layouts/Section';
 import Card from '@/components/Card';
-import './TargetAudience.scss'; // Создай этот файл для специфичных стилей
+import './TargetAudience.scss'; 
 
 const TargetAudience = () => {
   const cardData = [
@@ -28,20 +27,19 @@ const TargetAudience = () => {
 
   return (
     <Section
-      className="target-audience" // Класс для стилизации секции
-      ariaLabel="Для кого?" // ARIA-метка
-      title={<>Для кого?</>} // Заголовок
-      layout="default" // Или 'cardGrid' если реализован в Section
+      className="target-audience" 
+      ariaLabel="Для кого?" 
+      title={<>Для кого?</>} 
+      layout="default" 
     >
-      {/* Контейнер для карточек */}
       <div className="target-audience__cards">
         {cardData.map((item) => (
           <Card
             key={item.id}
-            className="target-audience__card" // Специфичный класс для карточек в этой секции
+            className="target-audience__card" 
             title={item.title}
             text={item.text}
-            variant="default" // Используем вариант без ссылки
+            variant="default" 
             isBordered={true}
           />
         ))}

@@ -43,23 +43,21 @@ const Solutions = () => {
 
     return (
         <Section
-            className="solutions" // Класс для стилизации секции
-            ariaLabel="Какие способы еще есть и в чём их сложность?" // ARIA-метка
-            title={sectionTitle} // Передаем JSX заголовок
-            description={sectionDescription} // Передаем JSX описание
+            className="solutions" 
+            ariaLabel="Какие способы еще есть и в чём их сложность?" 
+            title={sectionTitle} 
+            description={sectionDescription}
             layout="twoColumns" // Используем layout для двух колонок (заголовок/описание)
         >
-            {/* Контейнер для карточек, если нужна специфичная стилизация */}
-            <div className="solutions__cards"> {/* Используем новый класс для обертки карточек */}
-                {/* Рендерим универсальные карточки */}
+            <div className="solutions__cards">
                 {cardData.map((item) => (
                     <Card
                         key={item.id}
-                        className="solutions__card" // Специфичный класс для карточек в этой секции, если нужно
+                        className="solutions__card" 
                         title={item.title}
                         text={item.text}
                         link={item.link}
-                        variant="link" // Указываем вариант со ссылкой
+                        variant="link" 
                         isBordered={true} // Явно указываем наличие рамки
                     />
                 ))}

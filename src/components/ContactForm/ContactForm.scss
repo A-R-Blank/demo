@@ -1,78 +1,98 @@
-.form {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
+.contact-form {
     width: 100%;
 
-    input,
-    textarea {
-        width: 100%;
-        // padding: 30px 40px;
-        padding-block: 30px; // Вертикальный padding
-        padding-inline: 50px; // Горизонтальный padding (увеличен, чтобы избежать обрезки)
-        border-radius: 60px;
-        border: none;
-        font-size: 16px;
-        background-color: #FFFFFF;
-        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
-        margin: 0px 10px;
-        transition: all .3s ease;
+    &__row {
+        margin-bottom: 20px;
 
-        &::placeholder {
-            padding-left: 0;
+        &--full-width {
+            width: 100%;
         }
 
+        &--split {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+
+            @include mobile {
+                flex-direction: column;
+                gap: 15px;
+                align-items: stretch;
+            }
+        }
+    }
+
+    &__input-group {
+        width: 100%;
+
+        &--name {
+            flex: 1;
+
+            @include mobile {
+                width: 100%;
+            }
+        }
+    }
+
+    &__input,
+    &__textarea {
+        width: 100%;
+        padding: 40px 40px;
+        border: 2px solid var(--color-gray-light);
+        border-radius: var(--border-radius-xs);
+        font-size: 20px;
+        font-weight: 400;
+        font-family: inherit;
+        color: var(--color-text);
 
         &:focus {
             outline: none;
-            box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.1);
+            border-color: var(--color-violet);
         }
-    }
-
-    textarea {
-        height: 280px;
-        resize: none;
-        padding-top: 20px;
 
         &::placeholder {
-            transform: translateY(0);
+            color: rgba(219, 214, 221, 1);
         }
     }
 
-    input[type='email'] {
-        height: 94px;
+    &__textarea {
+        min-height: 280px;
+        resize: vertical;
     }
 
-    input[type='text'] {
-        flex: 1 1 60%;
-        min-width: 250px;
-        height: 94px;
+    &__input {
+        min-height: 94px;
+        resize: vertical;
     }
 
-    &__row {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 20px;
-        align-items: center;
-    }
 
-    button {
-        width: 277px;
-        min-width: 180px;
-        height: 94px;
-        padding: 0;
-        font-size: 16px;
-        font-weight: 600;
-        color: var(--color-text);
+    &__submit {
+        flex: 0 0 277px;
+        padding: 15px 20px;
         background-color: var(--color-violet);
-        border: var(--border);
+        color: var(--color-text);
         border-radius: var(--border-radius-xs);
+        font-size: 18px;
+        font-family: 'MontserratAlternates';
+        font-weight: 500;
         cursor: pointer;
-        transition: all .3s ease;
+        border: var(--border);
+        transition: background-color 0.3s ease;
+        // height: fit-content;
+        min-height: 94px;
+        resize: vertical;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
 
-        // &:hover {
-        //     background-color: darken($color: #D9BFE4, $amount: 5%);
-        //     // background-color: darken(#D9BFE4, 5%);
-        // }
+        @include hover {
+            background-color: var(--color-violet-accent);
+        }
+
+        @include mobile {
+            flex: 0 0 auto;
+            width: 100%;
+            padding: 18px;
+        }
     }
 }

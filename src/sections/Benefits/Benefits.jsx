@@ -1,7 +1,7 @@
 // src/sections/Benefits/Benefits.jsx
 import Section from '@/layouts/Section';
 import Card from '@/components/Card';
-import './Benefits.scss'; // Создай этот файл для специфичных стилей
+import './Benefits.scss';
 
 const Benefits = () => {
   const cardData = [
@@ -38,18 +38,17 @@ const Benefits = () => {
 
   return (
     <Section
-      className="benefits" // Класс для стилизации секции
-      ariaLabel="Преимущества" // ARIA-метка
-      title={sectionTitle} // Заголовок
-      description={sectionDescription} // Описание
+      className="benefits"
+      ariaLabel="Преимущества"
+      title={sectionTitle}
+      description={sectionDescription}
       layout="twoColumns" // Используем layout для двух колонок (заголовок/описание)
     >
-      {/* Контейнер для карточек */}
       <div className="benefits__cards">
         {cardData.map((item) => (
           <Card
             key={item.id}
-            className="benefits__card" // Специфичный класс для карточек в этой секции
+            className="benefits__card"
             title={item.title}
             text={item.text}
             variant="default" // Используем вариант без ссылки

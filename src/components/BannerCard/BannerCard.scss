@@ -1,142 +1,144 @@
 // src/components/BannerCard/BannerCard.scss
 .banner-card {
-	// Базовые стили карточки
-	margin-bottom: fluid(120, 50); // Отступ снизу, можно перенести в секцию
-	border-radius: var(--border-radius-xs); // Базовый радиус скругления
-	padding: fluid(60, 40); // Внутренние отступы
-	display: flex;
-	flex-direction: column;
-	// justify-content: space-between; // Не обязательно, зависит от контента
-	align-items: stretch; // Растягиваем на всю ширину
-	flex-wrap: wrap; // Позволяем перенос
-	gap: 100px; // Отступ между текстом и изображением
-  
-	// Модификаторы фона (можно расширить)
-	&--bg-violet {
-	  background-color: var(--color-violet);
-	}
-  
-	&--bg-yellow {
-	  background-color: var(--color-yellow);
-	}
-  
-	// Модификатор для изображения слева
-	&--image-left {
-	  .banner-card__body {
-		flex-direction: row-reverse; // Меняем порядок
-	  }
-	}
-  
-	// Обертка для контента и изображения
-	&__body {
-	  display: flex;
-	  flex-direction: row; // По умолчанию изображение справа
-	  justify-content: space-between;
-	  align-items: stretch;
-	  flex-wrap: wrap;
-	  gap: 100px; // Отступ между текстом и изображением
-	  width: 100%; // Занимаем всю ширину
-  
-	  // Адаптация для планшетов
-	  @include tablet {
-		gap: 60px; // Уменьшаем отступ
-	  }
-  
-	  // Адаптация для мобильных
-	  @include mobile {
-		flex-direction: column; // Текст и изображение друг под другом
-		align-items: center; // Центрируем по горизонтали
-		gap: 40px; // Еще меньше отступ
-	  }
-	}
-  
-	// Контент (текст, заголовки, кнопки)
-	&__content {
-	  flex: 1 1 400px; // Занимает доступное пространство, но не меньше 400px
-	  display: flex;
-	  flex-direction: column;
-	  min-width: 300px; // Минимальная ширина на маленьких экранах
-  
-	  // Адаптация для мобильных
-	  @include mobile {
-		min-width: unset; // Убираем минимальную ширину
-		width: 100%; // Занимаем всю ширину контейнера
-		align-items: center; // Центрируем текст
-		text-align: center; // Центрируем текст
-	  }
-	}
-  
-	// Изображение
-	&__image {
-	  // flex: 0 0 auto; // Не растягиваем, размер определяется width/height
-	  border-radius: var(--border-radius-xs); // Скругление углов
-	  background-repeat: no-repeat;
-	  background-position: center;
-	  background-size: cover;
-	  align-self: center; // Центрируем по вертикали внутри .banner-card__body
-	  // Ширина и высота должны задаваться через классы или пропсы imageClassName
-	  // Пример базовых размеров (лучше задавать в конкретных секциях):
-	  // width: 360px;
-	  // height: 440px;
-  
-	  // Адаптация для мобильных
-	  @include mobile {
-		// width: 100%; // Занимаем всю ширину
-		// height: 300px; // Фиксированная высота или auto
-		max-width: 100%; // Не вылезать за границы контейнера
-		height: auto; // Сохранять пропорции
-		// min-height: 250px; // Минимальная высота
-	  }
-	}
-  
-	// --- Элементы контента ---
-	&__title {
-	  // Базовые стили заголовка h3
-	  // margin-bottom: auto; // Отправляем вверх, можно управлять через gap
-	  margin-top: 0; // Убираем верхний margin по умолчанию
-	  margin-bottom: 20px; // Отступ снизу
-  
-	  // Адаптация для мобильных
-	  @include mobile {
-		margin-bottom: 15px; // Меньше отступ
-	  }
-	}
-  
-	&__subtitle {
-	  // Базовые стили подзаголовка h5
-	  margin-top: 0; // Убираем верхний margin по умолчанию
-	  margin-bottom: 20px; // Отступ снизу
-  
-	  // Адаптация для мобильных
-	  @include mobile {
-		margin-bottom: 15px; // Меньше отступ
-	  }
-	}
-  
-	&__text {
-	  // Базовые стили текста p
-	  margin-top: 0; // Убираем верхний margin по умолчанию
-	  margin-bottom: 30px; // Отступ снизу перед кнопками/иконками
-  
-	  // Адаптация для мобильных
-	  @include mobile {
-		margin-bottom: 20px; // Меньше отступ
-	  }
-	}
-  
-	&__actions {
-	  // Обертка для кнопок, иконок и т.д.
-	  margin-top: auto; // Прижимаем вниз контента
-	  display: flex;
-	  flex-wrap: wrap;
-	  gap: 20px; // Отступ между элементами
-	  align-items: center;
-	  justify-content: center; // По умолчанию слева
-  
-	  // Адаптация для мобильных
-	  @include mobile {
-		justify-content: center; // Центрируем на мобильных
-	  }
-	}
-  }
+	margin-bottom: fluid(120, 50);
+	border-radius: var(--border-radius-xs);
+	padding: fluid(60, 40);
+	width: 100%;
 
+	// Модификаторы фона
+	&--bg-violet {
+		background-color: var(--color-violet);
+	}
+
+	&--bg-yellow {
+		background-color: var(--color-yellow);
+	}
+
+	&__grid {
+		display: grid;
+		grid-template-columns: 1fr minmax(300px, 360px);
+		grid-template-areas:
+			"title image"
+			"subtitle image"
+			"text image"
+			"actions image";
+		gap: 40px 60px;
+		align-items: start;
+	}
+
+	&__title {
+		grid-area: title;
+		margin: 0;
+
+		@include tablet-above {
+			align-self: start;
+		}
+	}
+
+	&__image {
+		grid-area: image;
+		border-radius: var(--border-radius-xs);
+		background-repeat: no-repeat;
+		background-position: center;
+		background-size: cover;
+		width: 100%;
+		aspect-ratio: 360 / 441;
+		max-width: 360px;
+		align-self: center;
+	}
+
+	&__subtitle {
+		grid-area: subtitle;
+		margin: 0;
+	}
+
+	&__text {
+		grid-area: text;
+		margin: 0;
+	}
+
+	&__actions {
+		grid-area: actions;
+		width: 100%;
+	}
+
+	// Изображение слева
+	&.banner-card--image-left {
+		.banner-card__grid {
+			grid-template-columns: minmax(300px, 360px) 1fr;
+			grid-template-areas:
+				"image title"
+				"image subtitle"
+				"image text"
+				"image actions";
+		}
+	}
+
+	// Адаптация для планшетов
+	@include tablet {
+		&__grid {
+			gap: 30px 40px;
+		}
+	}
+
+	// Мобильные стили
+	@include mobile {
+		padding: 40px;
+
+		&__grid {
+			grid-template-columns: 1fr;
+			grid-template-areas:
+				"title"
+				"image"
+				"subtitle"
+				"text"
+				"actions";
+			gap: 20px;
+			text-align: left;
+		}
+
+		&__image {
+			width: 100%;
+			max-width: 476px;
+			aspect-ratio: 1 / 1;
+			justify-self: center;
+			order: 2; // Картинка идет второй
+		}
+
+		&__content {
+			align-items: flex-start;
+		}
+
+		&__title,
+		&__subtitle,
+		&__text {
+			text-align: left;
+		}
+
+		&__actions {
+			width: 100%;
+		}
+
+		// Для изображения слева на мобильных
+		&.banner-card--image-left {
+			.banner-card__grid {
+				grid-template-columns: 1fr;
+				grid-template-areas:
+					"title"
+					"image"
+					"subtitle"
+					"text"
+					"actions";
+			}
+		}
+
+	}
+
+	// Очень маленькие экраны
+	@include mobile-s {
+		&__image {
+			max-width: 272px;
+			aspect-ratio: 1 / 1;
+		}
+	}
+}

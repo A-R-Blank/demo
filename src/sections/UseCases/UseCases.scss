@@ -1,44 +1,34 @@
-// src/sections/UseCases/UseCases.scss
 .use-cases {
-	// Стили, специфичные для секции "Где использовать?"
   
-	// Переопределение стилей базовой секции для заголовка и описания
-	.section { // <-- Используем вложенность для переопределения базовых стилей Section
+	.section { 
 	  &__title {
 		font-weight: 600;
-		// margin-bottom управляется через gap в .section__header (из-за layout="twoColumns")
 	  }
   
 	  &__description {
 		font-weight: 500;
 		// align-self: center; // Если нужно центрировать описание по вертикали
-		// display: flex; // Убираем, если не нужно центрирование
-		// align-items: center; // Убираем, если не нужно центрирование
+		// display: flex; // убрать если не нужно центрирование
+		// align-items: center; // убрать если не нужно центрирование
 	  }
 	}
   
-	// Стили для контейнера карточек
 	&__cards {
-	  // Используем Flexbox для расположения карточек в ряд
 	  display: flex;
 	  flex-wrap: wrap;
-	  gap: 20px; // Отступ между карточками
-	  justify-content: space-between; // Равномерное распределение
+	  gap: 20px; 
+	  justify-content: space-between; 
   
-	  // Адаптация для мобильных устройств
 	  @include mobile {
-		flex-direction: column; // Карточки друг под другом
-		align-items: center; // Центрирование на мобильных
+		flex-direction: column; 
+		align-items: center; 
 	  }
 	}
   
-	// Стили для отдельной карточки в этой секции (если нужно что-то специфичное)
 	&__card {
-	  // height: 400px; // Пример изменения высоты
-	  // flex: 1 1 calc(33.33% - 20px); // Пример изменения ширины
-	  // Можно переопределить стили из .card, если необходимо
+	  // height: 400px; 
+	  // flex: 1 1 calc(33.33% - 20px); 
   
-	  // Адаптация для мобильных устройств
 	  @include mobile {
 		// flex: 1 1 100%; // Одна карточка на всю ширину
 		width: 100%; // Или max-width: 100%;

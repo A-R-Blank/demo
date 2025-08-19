@@ -28,46 +28,36 @@
 //     }
 // }
 
-// src/sections/Solutions/Solutions.scss
 
 // Стили, специфичные для секции "Какие способы еще есть и в чём их сложность?"
-.solutions { // <-- Обновленный класс корневого элемента секции
+.solutions { 
 
-    // Стили для заголовка секции (переопределяем стили из .section)
-    .section { // <-- Используем вложенность для переопределения базовых стилей Section
+    .section {
       &__title {
-        font-weight: 600; // Уточняем жирность
-        // margin-bottom уже управляется .section__header из layout
+        font-weight: 600;
       }
   
-      &__description { // <-- Это .section__description
-        font-weight: 500; // Уточняем жирность
+      &__description { 
+        font-weight: 500;
         // align-self: center; // Центрируем по вертикали в grid-контейнере .section--two-columns .section__header
       }
     }
   
-    // Стили для обертки карточек
     &__cards {
       display: flex;
       flex-wrap: wrap;
       flex-direction: row;
       justify-content: space-between;
       gap: 20px;
-      // Эти стили могут приходить из .section--card-grid или .section__body,
-      // но если нужны специфичные, можно определить здесь.
-      // Например, если нужно выровнять по центру или изменить gap.
-      // gap: 25px; // Пример изменения gap
 
       @include mobile {
         flex-direction: column;
       }
     }
   
-    // Стили для отдельной карточки в этой секции (если нужно что-то специфичное)
     &__card {
-      // height: 400px; // Пример изменения высоты
-      // flex: 1 1 calc(33.33% - 20px); // Пример изменения ширины
-      // Можно переопределить стили из .universal-card, если необходимо
+      // height: 400px; 
+      // flex: 1 1 calc(33.33% - 20px); 
     }
   
     // Стили для выделенных частей заголовка и описания

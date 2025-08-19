@@ -1,4 +1,3 @@
-// src/components/Screen/Screen.jsx
 import classNames from 'classnames'
 import './Screen.scss'
 
@@ -21,10 +20,10 @@ const Screen = ({
     'screen', // Базовый класс
     borderColorClass, // Класс цвета рамки
     {
-      'screen--content-end': isContentAlignEnd, // Модификатор для выравнивания содержимого
-      'screen--with-overlay': !!overlayContent, // Модификатор, если есть оверлей
+      'screen--content-end': isContentAlignEnd, //  для выравнивания содержимого
+      'screen--with-overlay': !!overlayContent, //  если есть оверлей
     },
-    className // Дополнительные классы
+    className
   );
 
   const backgroundStyle = backgroundImageSrc

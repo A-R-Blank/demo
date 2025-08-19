@@ -1,4 +1,3 @@
-// src/components/UniversalCard/UniversalCard.jsx
 import classNames from 'classnames';
 import './Card.scss';
 

@@ -19,10 +19,10 @@ const Section = ({
 
     return (
         <section
-            id={id} // Добавлен ID
+            id={id} 
             className={classNames(
-                'section', // Базовый класс
-                className, // Дополнительные классы
+                'section', 
+                className, 
                 {
                     // Добавляем модификатор, если нужна двухколоночная сетка для заголовка/описания
                     'section--header-two-columns': isTwoColumnsHeader,
@@ -31,7 +31,6 @@ const Section = ({
             aria-labelledby={ariaLabelledBy}
             aria-label={ariaLabel}
         >
-            {/* Условно оборачиваем в .container */}
             {/* Контент секции (заголовок, описание, children) будет непосредственно внутри */}
             <div className={classNames('section__inner', { 'container': hasContainer })}>
                 {/* Условный рендеринг заголовка и описания */}

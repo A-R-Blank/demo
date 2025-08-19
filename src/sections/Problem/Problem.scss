@@ -1,13 +1,10 @@
-// sections/Problem.scss
 .problem {
 
-  // Основная сетка секции
   &__header {
     display: grid;
     grid-template-columns: 55% 45%;
     gap: 60px;
 
-    // Адаптив для мобильных устройств
     @include mobile {
       grid-template-columns: 1fr;
       gap: 30px;
@@ -26,7 +23,6 @@
     }
   }
 
-  // Стили для текстовых элементов
   &__text {
     overflow-wrap: break-word;
     font-size: fluid(20, 16);
@@ -37,7 +33,6 @@
     }
   }
 
-  // Стили для изображения
   &__image {
     // width: 100%;
     background-image: url('@/assets/images/section_second.png');
@@ -49,21 +44,19 @@
 
     @include tablet {
       min-height: 280px;
-      order: -1; // Изображение перед текстом на мобильных
+      order: -1; 
     }
 
     @include mobile {
-      min-height: 220px; // Уменьшено для мобильных
+      min-height: 220px; 
     }
   }
 
-  // Стили для выделенных элементов
   &__highlight {
     color: var(--color-orange-accent-text);
     font-weight: 600;
   }
 
-  // Переопределение базовых стилей Section
   .section {
     &__title {
       font-weight: 600;

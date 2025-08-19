@@ -1,20 +1,12 @@
-// src/layouts/Section/Section.scss
 
-// Базовые стили секции
 .section {
-	// Отступы секции
 	padding: var(--section-padding-y) 0;
-	// Внешний отступ снизу
 	margin-bottom: fluid(120, 50); 
   
-	// Внутренний контейнер секции (заменяет старый .section__container и .section__body)
 	&__inner {
-	  // По умолчанию - вертикальная колонка для header и children
 	  display: flex;
 	  flex-direction: column;
-	  // Расстояние между header и children
 	  gap: 60px;
-	  // width: 100%; // Убедиться, что занимает всю ширину (обычно от .container)
 	}
   
 	// Модификатор для двухколоночного заголовка/описания
@@ -22,16 +14,11 @@
 	  .section__header {
 		// Базовая сетка для двух колонок: заголовок слева, описание справа
 		display: grid;
-		// Пример пропорций
-		// grid-template-columns: 55% 45%;
 		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-		gap: 60px; // Расстояние между колонками
+		gap: 60px; 
   
-		// Адаптация для мобильных устройств
 		@include tablet {
-		  // На мобильных - одна колонка
 		  grid-template-columns: 1fr;
-		  // Уменьшаем gap на мобильных
 		  gap: 30px;
 		}
 	  }
@@ -42,26 +29,18 @@
 	  }
 	}
   
-	// Стили для контейнера заголовка/описания
 	&__header {
-	  // Базовые стили для header, если нужны вне модификаторов
 	  // Может быть grid (если section--header-two-columns) или flex column (по умолчанию)
-	  // width: 100%; // Обычно наследуется
-	  margin: 0; // Убираем возможные внешние отступы
+	  margin: 0;
 	}
   
 	// Стили для заголовка секции (рендерится TitleTag)
 	&__title {
-	  // Базовые стили для заголовка
-	  // font-weight: 600; // Пример
 	  // margin: 0 0 0.5em 0; // Пример, убираем нижний margin по умолчанию у заголовков
 	  margin: 0; // Убираем стандартные margin у заголовков
 	}
   
-	// Стили для описания секции
 	&__description {
-	  // Базовые стили для описания
-	  // font-weight: 500; // Пример
 	  margin: 0; // Убираем стандартные margin
 	}
   }
