@@ -1,58 +1,27 @@
-import classNames from 'classnames'
-import './Screen.scss'
+import './Screen.scss';
 
-
-const Screen = ({
-  className,
-  content, // Основной текст или контент
-  bottomContent, // Контент внизу (например, "чтобы начать...")
-  overlayContent, // Перекрывающий контент (например, второй экран)
-  hasRecordButton = true, // Показывать кнопку записи?
-  contentAlign = 'default', // 'default' | 'end'
-  borderColorClass = '', // 'screen--border-orange' | 'screen--border-gray' | ''
-  backgroundImageSrc, // URL фонового изображения
-  backgroundImageClass = '', // Класс для стилизации фона
-  ...restProps
-}) => {
-  const isContentAlignEnd = contentAlign === 'end';
-
-  const screenClasses = classNames(
-    'screen', // Базовый класс
-    borderColorClass, // Класс цвета рамки
-    {
-      'screen--content-end': isContentAlignEnd, //  для выравнивания содержимого
-      'screen--with-overlay': !!overlayContent, //  если есть оверлей
-    },
-    className
-  );
-
-  const backgroundStyle = backgroundImageSrc
-    ? { backgroundImage: `url(${backgroundImageSrc})` }
-    : {};
-
+const Screen = ({ imageSrc, content }) => {
   return (
-    <div className={screenClasses} {...restProps}>
-      {/* Основное содержимое экрана */}
-      <div className="screen__content">
-        {content && <div className="screen__text">{content}</div>}
-        {/* Обертка для нижнего контента и кнопки записи */}
-        <div className="screen__actions">
-          {bottomContent && <div className="screen__bottom-text">{bottomContent}</div>}
-          {hasRecordButton && <div className="screen__record-btn record-btn"></div>}
+    <div className="screen">
+      <div className="screen__inner">
+        <div className="screen__close" >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path d="M18 6L6 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+            <path d="M6 6L18 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+          </svg>
+        </div>
+
+        <div className="screen__media">
+          <div
+            className="screen__image"
+            style={{ backgroundImage: `url(${imageSrc})` }}
+          />
+        </div>
+
+        <div className="screen__text">
+          <p>{content}</p>
         </div>
       </div>
-
-      {/* Перекрывающий контент (например, второй экран) */}
-      {overlayContent && <div className="screen__overlay">{overlayContent}</div>}
-
-      {/* Фоновое изображение */}
-      {backgroundImageSrc && (
-        <div
-          className={classNames('screen__background', backgroundImageClass)}
-          style={backgroundStyle}
-          aria-hidden="true" // Скрываем от скринридеров, так как это декоративный элемент
-        />
-      )}
     </div>
   );
 };

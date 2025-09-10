@@ -1,109 +1,43 @@
-// src/sections/SocialMedia/SocialMedia.scss
-
-// Стили, специфичные для секции "Мы в соцсетях" (SocialMedia)
-// Эти стили применяются к компоненту BannerCard, когда ему передан className="social-media"
-
 .social-media {
-  // Предполагается, что .banner-card предоставляет базовые стили.
-  // margin-bottom, если нужен, обычно задается на .banner-card или глобально.
 
-  // --- Переопределение стилей BannerCard для этой секции ---
-  // Если нужно изменить border-radius, отличный от стандартного .banner-card
-  // border-radius: var(--border-radius-m); // Уже может быть задан через класс в BannerCard
-
-  // --- Стили для элементов внутри BannerCard ---
-
-  // Стили для основного заголовка секции
-  .banner-card__title { // или .social-media__title, если используется другой класс
-    margin-bottom: 50px; // Уникальный отступ для этой секции, как в исходном коде
-    // ... другие стили ...
+  .banner-card__title {
+    margin-bottom: 50px;
   }
 
-  // Стили для основного текста секции
-  .banner-card__text { // или .social-media__text
-    margin-bottom: auto; // Отправляем текст вверх, ссылки вниз (предполагая, что .banner-card__content это flex column)
-    // ... другие стили ...
+  .banner-card__text {
+    margin-bottom: auto;
   }
 
-  // Стили для изображения
-  .social-media__image { // Класс передается в пропс imageClassName BannerCard
-    // Ширина и высота, специфичные для этой секции
+  .social-media__image {
     width: 510px;
     height: 640px;
-    // background-image задается через пропс imageSrc в BannerCard
     background-repeat: no-repeat;
     background-position: center;
-    background-size: cover; // Или contain
-    border-radius: var(--border-radius-xs); // Если нужно скругление только для изображения
-    align-self: center; // Центрирование
+    background-size: cover;
+    border-radius: var(--border-radius-xs);
+    align-self: center;
 
-    // Адаптация для мобильных устройств
-    @include mobile {
-      // width и height адаптируются, можно уточнить
-      // width: 100%;
-      // max-width: 400px; // Ограничение ширины
-      // height: auto;
-      // min-height: 350px; // Минимальная высота
-    }
+    @include mobile {}
   }
 
-  // Стили для контейнера ссылок
   .social-media__links {
-    // display, flex-direction, justify-content задаются ниже
-    // gap: 28px; // Отступ между иконками
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 28px;
 
-    // Используем CSS Grid или Flexbox для расположения иконок
-    display: flex; // Или display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, auto));
-    flex-wrap: wrap; // Позволяем перенос, если места мало
-    justify-content: center; // Центрируем иконки
-    align-items: center; // Центрируем по вертикали
-    gap: 28px; // Отступ между иконками
-
-    // Адаптация для мобильных устройств
     @include mobile {
-      gap: 20px; // Меньше отступ на мобильных
+      gap: 20px;
     }
   }
 
-  // Стили для самой ссылки-обертки иконки
   .social-media__link {
-    // Убираем стандартные стили ссылки
     text-decoration: none;
-    color: inherit; // Наследуем цвет
-    // transition: transform var(--transition-duration) ease; // Плавное изменение
-
-    // &:hover,
-    // &:focus {
-    //   transform: scale(1.05); // Легкий эффект увеличения при наведении/фокусе
-    // }
-
-    // &:focus-visible {
-    //   outline: 2px solid var(--color-orange); // Видимый фокус
-    //   outline-offset: 2px;
-    //   border-radius: var(--border-radius-xxxs); // Скругление фокуса
-    // }
+    color: inherit;
   }
 
-  // Стили для иконки соцсети
   .social-media__icon {
-    // width и height задаются через пропсы img
-    display: block; // Убираем возможное inline spacing
-    // transition: filter var(--transition-duration) ease; // Плавное изменение фильтра
-
-    // &:hover,
-    // &:focus {
-    //   filter: brightness(1.1); // Легкий эффект при наведении/фокусе
-    // }
+    display: block;
   }
-
-  // --- Адаптивность ---
-  // Если нужно изменить поведение всей карточки
-  // @include tablet {
-  //   padding: fluid(70, 40); // Пример изменения padding
-  // }
-
-  // @include mobile {
-  //   padding: fluid(50, 30); // Пример изменения padding
-  //   border-radius: var(--border-radius-s); // Пример изменения border-radius
-  // }
 }

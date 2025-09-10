@@ -1,46 +1,39 @@
-
 .section {
 	padding: var(--section-padding-y) 0;
-	margin-bottom: fluid(120, 50); 
-  
+	margin-bottom: fluid(120, 50);
+
 	&__inner {
-	  display: flex;
-	  flex-direction: column;
-	  gap: 60px;
+		display: flex;
+		flex-direction: column;
+		gap: 60px;
 	}
-  
-	// Модификатор для двухколоночного заголовка/описания
+
 	&--header-two-columns {
-	  .section__header {
-		// Базовая сетка для двух колонок: заголовок слева, описание справа
-		display: grid;
-		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-		gap: 60px; 
-  
-		@include tablet {
-		  grid-template-columns: 1fr;
-		  gap: 30px;
+		.section__header {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+			gap: 60px;
+
+			@include tablet {
+				grid-template-columns: 1fr;
+				gap: 30px;
+			}
 		}
-	  }
-  
-	  // Выравнивание описания по центру вертикально внутри сетки
-	  .section__description {
-	    align-self: center;
-	  }
+
+		.section__description {
+			align-self: center;
+		}
 	}
-  
+
 	&__header {
-	  // Может быть grid (если section--header-two-columns) или flex column (по умолчанию)
-	  margin: 0;
+		margin: 0;
 	}
-  
-	// Стили для заголовка секции (рендерится TitleTag)
+
 	&__title {
-	  // margin: 0 0 0.5em 0; // Пример, убираем нижний margin по умолчанию у заголовков
-	  margin: 0; // Убираем стандартные margin у заголовков
+		margin: 0;
 	}
-  
+
 	&__description {
-	  margin: 0; // Убираем стандартные margin
+		margin: 0;
 	}
-  }
+}

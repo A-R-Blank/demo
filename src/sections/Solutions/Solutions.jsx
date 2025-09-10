@@ -28,37 +28,34 @@ const Solutions = () => {
         },
     ];
 
-
-    // Определяем заголовок с JSX
     const sectionTitle = (
-            <>Какие способы еще есть и в чём их <span className="solutions__title-highlight">сложность?</span></>
+        <>Какие способы еще есть и в чём их <span className="solutions__title-highlight">сложность?</span></>
     );
 
-    // Определяем описание с JSX
     const sectionDescription = (
-        <div className="solutions__subtitle"> {/* Используем новый класс для стилизации секции */}
+        <div className="solutions__subtitle">
             Методы, которые так или иначе используют зрительное восприятие и работают только при условии готовности обеих сторон <span className="solutions__subtitle-highlight"> идти на компромисс</span> {/* Используем новый класс для выделения */}
         </div>
     );
 
     return (
         <Section
-            className="solutions" 
-            ariaLabel="Какие способы еще есть и в чём их сложность?" 
-            title={sectionTitle} 
+            className="solutions"
+            ariaLabel="Какие способы еще есть и в чём их сложность?"
+            title={sectionTitle}
             description={sectionDescription}
-            layout="twoColumns" // Используем layout для двух колонок (заголовок/описание)
+            layout="twoColumns" // layout для двух колонок (заголовок/описание)
         >
             <div className="solutions__cards">
                 {cardData.map((item) => (
                     <Card
                         key={item.id}
-                        className="solutions__card" 
+                        className="solutions__card"
                         title={item.title}
                         text={item.text}
                         link={item.link}
-                        variant="link" 
-                        isBordered={true} // Явно указываем наличие рамки
+                        variant="link"
+                        isBordered={true} // указываем наличие рамки
                     />
                 ))}
             </div>

@@ -1,22 +1,19 @@
 .product-offer {
-	// Десктопные размеры
 	.banner-card__image.product-offer__image {
-	  aspect-ratio: 360 / 441;
-	  max-width: 360px;
+		aspect-ratio: 360 / 441;
+		max-width: 360px;
 	}
-  
-	// Мобильные размеры
+
 	@include mobile {
-	  .banner-card__image.product-offer__image {
-		max-width: 476px;
-		aspect-ratio: 1 / 1;
-	  }
+		.banner-card__image.product-offer__image {
+			max-width: 476px;
+			aspect-ratio: 1 / 1;
+		}
 	}
-  
-	// Очень маленькие экраны
+
 	@include mobile-s {
-	  .banner-card__image.product-offer__image {
-		max-width: 272px;
-	  }
+		.banner-card__image.product-offer__image {
+			max-width: 272px;
+		}
 	}
-  }
+}

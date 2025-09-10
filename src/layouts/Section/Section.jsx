@@ -6,34 +6,31 @@ const Section = ({
     id,
     ariaLabel,
     title,
-    titleTag: TitleTag = 'h3', // Сделать настраиваемым
-    titleId, // ID для заголовка
+    titleTag: TitleTag = 'h3',
+    titleId,
     description,
     children,
-    hasContainer = true, // Новый пропс для контроля .container
+    hasContainer = true,
 }) => {
-    // Определяем, нужно ли использовать aria-labelledby
+
     const ariaLabelledBy = title && titleId ? titleId : undefined;
 
     const isTwoColumnsHeader = Boolean(title && description)
 
     return (
         <section
-            id={id} 
+            id={id}
             className={classNames(
-                'section', 
-                className, 
+                'section',
+                className,
                 {
-                    // Добавляем модификатор, если нужна двухколоночная сетка для заголовка/описания
                     'section--header-two-columns': isTwoColumnsHeader,
                 }
             )}
             aria-labelledby={ariaLabelledBy}
             aria-label={ariaLabel}
         >
-            {/* Контент секции (заголовок, описание, children) будет непосредственно внутри */}
             <div className={classNames('section__inner', { 'container': hasContainer })}>
-                {/* Условный рендеринг заголовка и описания */}
                 {(title || description) && (
                     <div className="section__header">
                         {title && (
@@ -48,7 +45,6 @@ const Section = ({
                         )}
                     </div>
                 )}
-                {/* Основное содержимое секции рендерится напрямую, без дополнительной обертки */}
                 {children}
             </div>
         </section>

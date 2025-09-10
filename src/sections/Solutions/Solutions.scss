@@ -1,73 +1,40 @@
-// .third {
-//     margin-bottom: fluid(120, 50);
-//     display: grid;
-//     grid-template-columns: 50% 50%;
-//     grid-template-rows: 0.3fr 1fr;
-//     grid-gap: 60px;
+.solutions {
 
-//     &__title {
-//         grid-row: 1 / 2;
-//         grid-column: 1 / 2;
-//         font-weight: 600;
-//     }
-
-//     &__subtitle {
-//         grid-row: 1 / 2;
-//         grid-column: 2 / 3;
-//         font-weight: 500;
-//     }
-
-//     &__card {
-//         grid-row: 2 / 3;
-//         grid-column: 1 / 3;
-//         display: flex;
-//         flex-wrap: wrap;
-//         flex-direction: row;
-//         justify-content: space-between;
-//         gap: 20px;
-//     }
-// }
-
-
-// Стили, специфичные для секции "Какие способы еще есть и в чём их сложность?"
-.solutions { 
-
-    .section {
-      &__title {
-        font-weight: 600;
-      }
-  
-      &__description { 
-        font-weight: 500;
-        // align-self: center; // Центрируем по вертикали в grid-контейнере .section--two-columns .section__header
-      }
+  .section {
+    &__title {
+      font-weight: 600;
     }
-  
-    &__cards {
-      display: flex;
-      flex-wrap: wrap;
-      flex-direction: row;
-      justify-content: space-between;
-      gap: 20px;
 
-      @include mobile {
-        flex-direction: column;
-      }
-    }
-  
-    &__card {
-      // height: 400px; 
-      // flex: 1 1 calc(33.33% - 20px); 
-    }
-  
-    // Стили для выделенных частей заголовка и описания
-    &__title-highlight {
-      background-color: var(--color-yellow);
-      border-radius: var(--border-radius-xs);
-      padding: 10px 15px;
-    }
-  
-    &__subtitle-highlight {
-      color: var(--color-violet-accent-text);
+    &__description {
+      font-weight: 500;
+      // align-self: center; // по вертикали в grid-контейнере .section--two-columns .section__header
     }
   }
+
+  &__cards {
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 20px;
+
+    @include mobile {
+      flex-direction: column;
+    }
+  }
+
+  &__card {
+    // height: 400px; 
+    // flex: 1 1 calc(33.33% - 20px); 
+  }
+
+  &__title-highlight {
+    background-color: var(--color-yellow);
+    border-radius: var(--border-radius-xs);
+    padding: 10px 15px;
+  }
+
+  &__subtitle-highlight {
+    color: var(--color-violet-accent-text);
+  }
+}

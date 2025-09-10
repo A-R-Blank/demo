@@ -1,0 +1,135 @@
+.how-it-works-block {
+	position: relative;
+	padding: 20px 0;
+
+	&__content {
+		display: flex;
+		align-items: flex-start;
+		gap: 22px;
+		width: 100%;
+
+		@include tablet {
+			flex-direction: column;
+			gap: 40px;
+			align-items: center;
+		}
+	}
+
+
+
+	&__text {
+		flex: 1 1 500px;
+		min-width: 0;
+		display: grid;
+		grid-template-columns: 42px 1fr;
+		grid-template-rows: auto auto;
+		gap: 20px;
+		background-color: var(--color-bg-1);
+		border-radius: var(--border-radius-xxs);
+		padding: fluid(30, 20);
+
+		@include tablet {
+			text-align: center;
+			grid-template-columns: 1fr;
+			grid-template-rows: auto auto auto;
+			flex: 1 1 auto;
+		}
+	}
+
+	&__number {
+		grid-column: 1 / 2;
+		grid-row: 1 / 2;
+		width: 42px;
+		height: 42px;
+		border-radius: 50%;
+		background: var(--color-orange);
+		color: var(--color-text);
+		font-weight: 600;
+		@include fluid-text(24, 18);
+		@include flex-center;
+		position: relative;
+		z-index: 1;
+
+		@include tablet {
+			grid-column: 1 / -1;
+			margin: 0 auto;
+		}
+	}
+
+	&__title {
+		grid-column: 2 / 3;
+		grid-row: 1 / 2;
+		margin: 0;
+		font-weight: 600;
+		align-self: center;
+
+		@include tablet {
+			grid-column: 1 / -1;
+		}
+	}
+
+	&__desc {
+		grid-column: 2 / 3;
+		grid-row: 2 / 3;
+		margin: 0;
+		font-size: fluid(20, 16);
+		line-height: 1.6;
+
+		@include tablet {
+			grid-column: 1 / -1;
+		}
+	}
+
+	&__visual {
+		flex: 1 1 500px;
+		min-width: 0;
+		flex-shrink: 0;
+
+		@include tablet {
+			order: -1;
+			flex: 1 1 auto;
+		}
+	}
+
+	&--reversed {
+		.how-it-works-block__content {
+			flex-direction: row-reverse;
+
+			@include tablet {
+				flex-direction: column;
+			}
+		}
+
+		.how-it-works-block__text {
+			margin-right: auto;
+			text-align: left;
+
+			@include tablet {
+				text-align: center;
+				margin-right: 0;
+			}
+		}
+
+		.how-it-works-block__arrow {
+			transform: scaleX(-1);
+			left: 140px;
+		}
+	}
+
+	&__arrow {
+		position: absolute;
+		top: 35%;
+		left: 30px;
+		width: 570px;
+		height: 203px;
+		z-index: 5;
+
+		path {
+			stroke: #A446CC !important;
+		}
+
+		@include tablet {
+			display: none;
+		}
+	}
+}

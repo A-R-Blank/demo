@@ -1,4 +1,3 @@
-// src/components/BannerCard/BannerCard.scss
 .banner-card {
 	margin-bottom: fluid(120, 50);
 	border-radius: var(--border-radius-xs);
@@ -74,7 +73,7 @@
 		}
 	}
 
-	// Адаптация для планшетов
+	// для планшетов
 	@include tablet {
 		&__grid {
 			gap: 30px 40px;

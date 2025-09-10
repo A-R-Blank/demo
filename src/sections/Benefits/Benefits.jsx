@@ -1,4 +1,3 @@
-// src/sections/Benefits/Benefits.jsx
 import Section from '@/layouts/Section';
 import Card from '@/components/Card';
 import './Benefits.scss';
@@ -42,7 +41,7 @@ const Benefits = () => {
       ariaLabel="Преимущества"
       title={sectionTitle}
       description={sectionDescription}
-      layout="twoColumns" // Используем layout для двух колонок (заголовок/описание)
+      layout="twoColumns" // layout для двух колонок (заголовок/описание)
     >
       <div className="benefits__cards">
         {cardData.map((item) => (
@@ -51,7 +50,7 @@ const Benefits = () => {
             className="benefits__card"
             title={item.title}
             text={item.text}
-            variant="default" // Используем вариант без ссылки
+            variant="default" // вариант без ссылки
             isBordered={true}
           />
         ))}

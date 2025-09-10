@@ -5,10 +5,9 @@
 	padding: 30px;
 	border-radius: var(--border-radius-xxs);
 	gap: 30px;
-	background-color: var(--color-bg); 
+	background-color: var(--color-bg);
 	flex: 1 1 calc(33.33% - 14px); // По умолчанию для 3 колонок
 	min-width: 250px; // Минимальная ширина
-	// height: 380px; // Фиксированная высота, можно сделать более гибкой
 
 	// Модификаторы
 	&--bordered {
@@ -30,7 +29,7 @@
 	}
 
 	&--link {
-		// Наследуем стили default
+		// наследуем стили default
 		@extend .card--default;
 
 		// Дополнительные стили для карточек со ссылкой
@@ -38,47 +37,39 @@
 			// Стили для ссылки внутри карточки
 			border: var(--border);
 			border-radius: var(--border-radius-xxxs);
-			background-color: var(--color-yellow); 
+			background-color: var(--color-yellow);
 			text-align: center;
 			font-weight: 600;
 			display: inline-block;
 			padding: 10px 15px;
 			text-decoration: none;
 			color: var(--color-text);
-			transition: background-color var(--transition-duration) ease; 
+			transition: background-color var(--transition-duration) ease;
 
 			&:hover {
-				background-color: var(--color-yellow-accent); 
-				color: var(--color-text); //  текста не меняется нежелательно
+				background-color: var(--color-yellow-accent);
+				color: var(--color-text);
 			}
 		}
 	}
 
 	&__title {
-		margin: 0 0 10px 0; 
+		margin: 0 0 10px 0;
 	}
 
 	&__text {
 		// font-size: 16px;
 		// font-weight: 400;
-		margin: 0 0 10px 0; 
-		flex-grow: 1; // Чтобы текст занимал доступное пространство
+		margin: 0 0 10px 0;
+		flex-grow: 1;
 	}
 
 	&__link {
-		// Базовые стили ссылки в карточке
 		// text-decoration: none;
-		// margin-top: auto; // Чтобы ссылка была внизу
+		// margin-top: auto; // чтобы ссылка была внизу
 		// &:hover {
 		//   text-decoration: underline; 
 		// }
-		margin-top: auto; // Прижимаем ссылку вниз
+		margin-top: auto;
 	}
 }
-
-// Адаптивность для карточек (можно вынести в глобальные стили или оставить здесь)
-// @media (max-width: 768px) {
-//   .universal-card {
-//     flex: 1 1 100%; // 1 карточка в строку на мобильных
-//   }
-// }
