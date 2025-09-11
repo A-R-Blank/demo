@@ -6,7 +6,7 @@ const Button = (props) => {
     const {
         className,
         type = 'а',
-        href,
+        href="/app",
         target,
         label,
         isLabelHidden = false,

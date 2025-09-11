@@ -21,7 +21,6 @@ const HowItWorks = () => {
         <Button
           label="Попробовать"
           className="button__main button__violet"
-          href="#"
         />
       </div>
     </Section>
