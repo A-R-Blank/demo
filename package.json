@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "minista",
+    "start": "minista",
     "build": "minista build && cd app && npm run build && cp -r dist ../dist/app",
     "preview": "minista preview"
   },
