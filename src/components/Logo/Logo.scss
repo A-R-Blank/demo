@@ -1,4 +1,8 @@
 .logo {
-    width: fluid(125, 94);
+    width: fluid(125, 94, true);
     margin-right: auto;
+        @media (max-width: 890px) {
+            margin-right: 0;
+            order: 1;    
+        }
 }

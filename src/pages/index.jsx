@@ -16,8 +16,8 @@ export const metadata = {
 export default function () {
   return (
     <>
-      <Hero />
-      <Problem />
+      {/* <Hero /> */}
+      {/* <Problem />
       <Solutions />
       <ProductOffer />
       <TargetAudience />
@@ -25,7 +25,7 @@ export default function () {
       <UseCases />
       <Benefits />
       <SocialMedia />
-      <ContactFormSection />
+      <ContactFormSection /> */}
     </>
   )
 }

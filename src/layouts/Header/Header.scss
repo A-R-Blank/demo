@@ -1,3 +1,5 @@
+@import '../../styles/main.scss';
+
 .header {
     padding-block: fluid(60, 10);
     position: sticky;
@@ -13,7 +15,6 @@
     @keyframes scrolling-header {
         to {
             padding-block: 10px;
-            // background-color: var(--color-yellow);
             border-color: var(--color-orange-accent);
         }
     }
@@ -58,16 +59,17 @@
 
     &__menu {
         margin-top: fluid-to-laptop(24, 16);
+        font-family: $font-MA-SemiBold;
+        font-size: $font-size-sm;
 
         &-list {
             display: flex;
             align-items: center;
-            column-gap: fluid-to-laptop(78, 16);
+            gap: 100px;
 
-            @include mobile {
-                flex-direction: column;
-                row-gap: 32px;
-                font-size: 24px;
+            @media (max-width: 1024px) {
+                font-size: $font-size-xs;
+                gap: 70px;
             }
         }
 

@@ -10,8 +10,9 @@ const HowItWorks = () => {
       className="how-it-works"
       ariaLabel="Как это работает?"
       title="Как это работает?"
+      id="how-it-works"
     >
-      <div className="how-it-works__blocks">
+      <div  className="how-it-works__blocks">
         {howItWorksSteps.map((step, index) => (
           <HowItWorksBlock key={index} {...step} />
         ))}

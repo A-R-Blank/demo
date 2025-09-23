@@ -43,36 +43,32 @@ body {
 .app-container {
 	display: flex;
 	justify-content: center;
-	padding: var(--padding-container);
 	min-height: 100vh; 
 	box-sizing: border-box; 
 }
 
-// Контент внутри основного контейнера
-.main-content {
-	display: flex;
-	gap: var(--gap-main);
-	max-width: 1080px;
-	max-height: 660px;
-	width: 100%;
-	background-color: var(--color-bg-main);
-	border-radius: var(--border-radius-large);
-	padding: 60px;
-	box-shadow: var(--shadow-main);
-	position: relative;
+// Контент внутри основного контейнера (в будущем разобраться с контейнерами, в utils.sccs тоже есть контейнер)
+// .main-content {
+// 	display: flex;
+// 	gap: var(--gap-main);
+// 	max-width: 1080px;
+// 	max-height: 660px;
+// 	width: 100%;
+// 	background-color: var(--color-bg-main);
+// 	border-radius: var(--border-radius-large);
+// 	padding: 60px;
+// 	box-shadow: var(--shadow-main);
+// 	position: relative;
 
-}
+// }
 
 // Адаптивность
-@media (max-width: 768px) {
-	.app-container {
-		padding: 20px;
-	}
 
-	.main-content {
-		flex-direction: column; // Компоненты друг под другом на мобильных
-		padding: 15px;
-	}
+
+	// .main-content {
+	// 	flex-direction: column; // Компоненты друг под другом на мобильных
+	// 	padding: 15px;
+	// }
 
 	.camera-view,
 	.text-result {
