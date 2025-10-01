@@ -1,0 +1,24 @@
+.contact-form-section {
+	.section {
+		&__title {}
+
+		&__description {
+			font-weight: 500;
+		}
+	}
+
+	&__form-wrapper {
+		width: 100%;
+	}
+
+	&__highlight {
+		color: var(--color-violet-accent-text);
+		font-weight: 600;
+	}
+
+	@include mobile {
+		.section__description {
+			text-align: left;
+		}
+	}
+}

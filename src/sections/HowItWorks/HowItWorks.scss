@@ -1,0 +1,21 @@
+.how-it-works {
+  &__blocks {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    // padding: 60px 0;
+
+    @include tablet {
+      padding: 40px 0;
+    }
+  }
+
+  &__action {
+    text-align: center;
+    // margin-top: 60px;
+
+    @include tablet {
+      margin-top: 40px;
+    }
+  }
+}

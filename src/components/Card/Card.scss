@@ -1,0 +1,75 @@
+.card {
+	// Базовые стили карточки
+	display: flex;
+	flex-direction: column;
+	padding: 30px;
+	border-radius: var(--border-radius-xxs);
+	gap: 30px;
+	background-color: var(--color-bg);
+	flex: 1 1 calc(33.33% - 14px); // По умолчанию для 3 колонок
+	min-width: 250px; // Минимальная ширина
+
+	// Модификаторы
+	&--bordered {
+		border: var(--border);
+	}
+
+	&--default {
+
+		// Стили по умолчанию уже заданы выше
+		.card__title {
+			margin-bottom: auto;
+			// font-weight: 600; // может понадобиться
+		}
+
+		.card__text {
+			font-size: 16px;
+			font-weight: 400;
+		}
+	}
+
+	&--link {
+		// наследуем стили default
+		@extend .card--default;
+
+		// Дополнительные стили для карточек со ссылкой
+		.card__link {
+			// Стили для ссылки внутри карточки
+			border: var(--border);
+			border-radius: var(--border-radius-xxxs);
+			background-color: var(--color-yellow);
+			text-align: center;
+			font-weight: 600;
+			display: inline-block;
+			padding: 10px 15px;
+			text-decoration: none;
+			color: var(--color-text);
+			transition: background-color var(--transition-duration) ease;
+
+			&:hover {
+				background-color: var(--color-yellow-accent);
+				color: var(--color-text);
+			}
+		}
+	}
+
+	&__title {
+		margin: 0 0 10px 0;
+	}
+
+	&__text {
+		// font-size: 16px;
+		// font-weight: 400;
+		margin: 0 0 10px 0;
+		flex-grow: 1;
+	}
+
+	&__link {
+		// text-decoration: none;
+		// margin-top: auto; // чтобы ссылка была внизу
+		// &:hover {
+		//   text-decoration: underline; 
+		// }
+		margin-top: auto;
+	}
+}

@@ -1,0 +1,40 @@
+.solutions {
+
+  .section {
+    &__title {
+      font-weight: 600;
+    }
+
+    &__description {
+      font-weight: 500;
+      // align-self: center; // по вертикали в grid-контейнере .section--two-columns .section__header
+    }
+  }
+
+  &__cards {
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 20px;
+
+    @include mobile {
+      flex-direction: column;
+    }
+  }
+
+  &__card {
+    // height: 400px; 
+    // flex: 1 1 calc(33.33% - 20px); 
+  }
+
+  &__title-highlight {
+    background-color: var(--color-yellow);
+    border-radius: var(--border-radius-xs);
+    padding: 10px 15px;
+  }
+
+  &__subtitle-highlight {
+    color: var(--color-violet-accent-text);
+  }
+}
