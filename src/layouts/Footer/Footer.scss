@@ -1,0 +1,59 @@
+.footer {
+    padding: fluid(100, 50) fluid(110, 60);
+    background-color: var(--color-yellow);
+
+    &__inner {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+    }
+
+    &__column {
+        display: flex;
+        flex-direction: column;
+        // justify-content: space-between;
+        // height: fluid(267, 145);
+
+        &-title {
+            margin: 0;
+        }
+
+        &-text {
+            margin-bottom: auto;
+        }
+    }
+
+    &__contact {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        // height: fluid(267, 145);
+
+        &-text {
+            margin-bottom: auto;
+        }
+
+        &-market {
+            display: flex;
+            flex-direction: row;
+            column-gap: fluid(20, 8);
+        }
+
+        &-social {
+            display: flex;
+            flex-direction: row;
+            gap: 28px;
+        }
+    }
+}
+
+
+
+.market {
+    padding-top: 60px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    justify-content: start;
+    align-items: start;
+}

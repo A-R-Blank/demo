@@ -1,0 +1,43 @@
+.social-media {
+
+  .banner-card__title {
+    margin-bottom: 50px;
+  }
+
+  .banner-card__text {
+    margin-bottom: auto;
+  }
+
+  .social-media__image {
+    width: 510px;
+    height: 640px;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    border-radius: var(--border-radius-xs);
+    align-self: center;
+
+    @include mobile {}
+  }
+
+  .social-media__links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 28px;
+
+    @include mobile {
+      gap: 20px;
+    }
+  }
+
+  .social-media__link {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .social-media__icon {
+    display: block;
+  }
+}
