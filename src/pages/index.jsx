@@ -8,6 +8,7 @@ import SocialMedia from '@/sections/SocialMedia'
 import Solutions from '@/sections/Solutions'
 import HowItWorks from '@/sections/HowItWorks'
 import Benefits from '@/sections/Benefits'
+import Recommendations from '@/sections/Recommendations'
 
 export const metadata = {
   title: 'Dialog',
@@ -16,16 +17,17 @@ export const metadata = {
 export default function () {
   return (
     <>
-      {/* <Hero /> */}
-      {/* <Problem />
+      <Hero />
+      <Problem />
       <Solutions />
       <ProductOffer />
       <TargetAudience />
       <HowItWorks />
+      <Recommendations />
       <UseCases />
       <Benefits />
       <SocialMedia />
-      <ContactFormSection /> */}
+      <ContactFormSection />
     </>
   )
 }

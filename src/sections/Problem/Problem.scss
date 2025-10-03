@@ -1,71 +1,142 @@
+@import '../../styles/main.scss';
+
 .problem {
-
-  &__header {
-    display: grid;
-    grid-template-columns: 55% 45%;
-    gap: 60px;
-
-    @include mobile {
-      grid-template-columns: 1fr;
-      gap: 30px;
+  &__columns {
+    height: 600px;
+    display: flex;
+    gap: 20px;
+    @media (max-width: 950px) {
+      height: 642px;
+      flex-direction: column;
+    }
+    @media (max-width: 400px) {
+      height: auto;
     }
   }
 
-  &__content {
-    display: grid;
-    grid-template-columns: minmax(250px, 1fr) minmax(200px, 1fr);
-    gap: 60px;
-    align-items: start;
+  &__left-column {
+    width: 100%;
+    gap: 30px;
+  }
 
-    @include tablet {
-      grid-template-columns: 1fr;
-      gap: 40px;
+  &__right-column {
+    @media (max-width: 1160px) {
+      height: 508px;
+      width: auto;
+    }
+    @media (max-width: 950px) {
+      height: auto;
     }
   }
 
-  &__text {
-    overflow-wrap: break-word;
-    font-size: fluid(20, 16);
-    line-height: 1.6;
+  &__card {
+    min-height: 180px;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 30px;
+    border: var(--border);
+    border-radius: 40px;
+    @media (max-width: 1160px) {
+      min-height: 156px;
+    }
+    @media (max-width: 768px) {
+      min-height: 124px;
+      padding: 20px;
+    }
+    @media (max-width: 400px) {
+      min-height: 206px;
+      display: flex;
+      flex-direction: column;
+    }
+  }
 
-    p:not(:last-child) {
-      margin-bottom: 1.5em;
+  &__card img {
+    width: 60px;
+    height: 60px;
+    @media (max-width: 400px) {
+      width: 40px;
+      height: 40px;
+    }
+  }
+
+  &__card p {
+    margin: 0;
+  }
+
+  &__title {
+    margin-bottom: 60px;
+    font-family: $font-M-SemiBold;
+    font-size: $font-size-giant-plus;
+    letter-spacing: -1px;
+    @media (max-width: 1160px) {
+      font-size: $font-size-jumbo;
+      margin-bottom: 50px;
+    }
+    @media (max-width: 768px) {
+      font-size: $font-size-heading;
+    }
+    @media (max-width: 400px) {
+      font-size: $font-size-title;
+      margin-bottom: 40px;
+    }
+  }
+
+  &__cards {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    font-family: $font-M-Regular;
+    font-size: $font-size-md;
+    @media (max-width: 1160px) {
+      font-size: $font-size-sm;
+      gap: 20px;
+    }
+    @media (max-width: 768px) {
+      font-size: $font-size-xs;
+      gap: 10px;
     }
   }
 
   &__image {
-    // width: 100%;
-    background-image: url('@/assets/images/section_second.png');
+    width: 377px;
+    height: 100%;
+    background-image: url('../../../public/assets/images/problem.png');
     background-repeat: no-repeat;
     background-position: center;
     background-size: contain;
     aspect-ratio: 4 / 3;
-    min-height: 250px;
-
-    @include tablet {
-      min-height: 280px;
-      order: -1; 
+    @media (max-width: 1160px) {
+      width: 279px;
+      background-size: 137%;
+      border-radius: 30px;
     }
-
-    @include mobile {
-      min-height: 220px; 
+    @media (max-width: 950px) {
+      height: 242px;
+      width: 100%;
+      background-position-y: -70px;
+      background-image: url('../../../public/assets/images/problem-mobile.png');
+      background-size: cover;
+    }
+    @media (max-width: 768px) {
+      height: 230px;
+      background-position-y: 0;
+    }
+    @media (max-width: 400px) {
+      background-image: url('../../../public/assets/images/problem-mobile-2.png');
+      height: 405px;
+      background-size: cover;
     }
   }
 
   &__highlight {
-    color: var(--color-orange-accent-text);
+    background-color: var(--color-yellow);
+    border-radius: 60px;
+    padding: 4px 9px;
     font-weight: 600;
-  }
-
-  .section {
-    &__title {
-      font-weight: 600;
-      margin-bottom: 0;
-    }
-
-    &__description {
-      font-weight: 500;
-      align-self: center;
+    display: inline-block;
+    @media (max-width: 1160px) {
+      padding: 3px 11px;
     }
   }
 }

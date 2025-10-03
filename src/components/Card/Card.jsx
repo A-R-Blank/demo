@@ -6,7 +6,7 @@ const Card = ({
   title,
   text,
   link,
-  variant = 'default', // 'default' | 'link'
+  variant = 'default',
   isBordered = true,
   ...restProps
 }) => {
@@ -26,6 +26,7 @@ const Card = ({
       {link && variant === 'link' && (
         <a href={link.href} className="card__link">
           {link.label}
+          <img className='card__link-arrow' src="../../../public/arrow-right45.svg" alt="Стрелка вправо" />
         </a>
       )}
     </div>

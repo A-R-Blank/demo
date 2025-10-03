@@ -1,6 +1,20 @@
+@import '../../styles/main.scss';
+
 .contact-form-section {
 	.section {
-		&__title {}
+		&__inner {
+			padding: 0;
+		}
+
+		&__title {
+			font-family: $font-M-SemiBold;
+			font-size: $font-size-giant-plus;
+			margin-bottom: 12px;
+			@media (max-width: 800px) {
+				font-size: 36px;
+				line-height: 1.2;
+			}
+		}
 
 		&__description {
 			font-weight: 500;
@@ -11,14 +25,32 @@
 		width: 100%;
 	}
 
-	&__highlight {
+	&__mail {
 		color: var(--color-violet-accent-text);
-		font-weight: 600;
+	}
+
+	&__mail-link {
+		text-decoration: none;
+	}
+
+	&__subtitle {
+		margin-bottom: 30px;
+		font-family: $font-M-Medium;
+		font-size: $font-size-base;
+		@media (max-width: 768px) {
+			margin-top: 22px;
+			margin-bottom: 36px;
+		}
+		@media (max-width: 375px) {
+			margin-bottom: 20px;
+			font-size: $font-size-base;
+		}
 	}
 
 	@include mobile {
 		.section__description {
 			text-align: left;
+			
 		}
 	}
 }

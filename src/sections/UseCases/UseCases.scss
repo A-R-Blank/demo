@@ -23,11 +23,7 @@
 	}
 
 	&__card {
-		// height: 400px; 
-		// flex: 1 1 calc(33.33% - 20px); 
-
 		@include mobile {
-			// flex: 1 1 100%; 
 			width: 100%;
 		}
 	}

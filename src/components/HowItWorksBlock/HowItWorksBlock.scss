@@ -1,135 +1,150 @@
+@import '../../styles/main.scss';
+
 .how-it-works-block {
 	position: relative;
-	padding: 20px 0;
+	margin-bottom: 60px;
+	@media (max-width: 1240px) {
+		margin-bottom: 40px;
+	}
+	@media (max-width: 540px) {
+		margin-bottom: 30px;
+	}
 
 	&__content {
 		display: flex;
 		align-items: flex-start;
 		gap: 22px;
 		width: 100%;
-
-		@include tablet {
+		@media (max-width: 990px) {
 			flex-direction: column;
-			gap: 40px;
-			align-items: center;
+			align-items: normal
 		}
+		@media (max-width: 540px) {
+			gap: 16px;
+		}  
 	}
 
-
-
 	&__text {
-		flex: 1 1 500px;
-		min-width: 0;
-		display: grid;
-		grid-template-columns: 42px 1fr;
-		grid-template-rows: auto auto;
-		gap: 20px;
-		background-color: var(--color-bg-1);
-		border-radius: var(--border-radius-xxs);
-		padding: fluid(30, 20);
-
-		@include tablet {
-			text-align: center;
-			grid-template-columns: 1fr;
-			grid-template-rows: auto auto auto;
-			flex: 1 1 auto;
+		display: flex;
+    width: 100%;
+    min-height: 188px;
+    background-color: var(--color-bg-1);
+    border-radius: var(--border-radius-xxs);
+    padding: 30px;
+    flex-wrap: wrap;
+    align-content: flex-start;
+		@media (max-width: 768px) {
+			background-color: unset;
+		}
+		@media (max-width: 540px) {
+			min-height: auto;
+			padding: 0;
 		}
 	}
 
 	&__number {
-		grid-column: 1 / 2;
-		grid-row: 1 / 2;
 		width: 42px;
 		height: 42px;
+		place-self: center;
+		line-height: 42px;
+		text-align: center;
+		font-family: $font-M-SemiBold;
+		font-weight: $font-weight-exstra-bold;
+		font-size: $font-size-xlg;
 		border-radius: 50%;
-		background: var(--color-orange);
-		color: var(--color-text);
-		font-weight: 600;
-		@include fluid-text(24, 18);
-		@include flex-center;
-		position: relative;
+		background: var(--color-orange-accent-text);
+		color: #FFFFFF;
 		z-index: 1;
+	}
 
-		@include tablet {
-			grid-column: 1 / -1;
-			margin: 0 auto;
-		}
+	&__title-wrapper {
+	  display: flex; 
+  	align-items: center;
+  	gap: 16px;
+		margin-bottom: 10px;
 	}
 
 	&__title {
-		grid-column: 2 / 3;
-		grid-row: 1 / 2;
-		margin: 0;
-		font-weight: 600;
+		font-family: $font-M-SemiBold;
+		font-size: $font-size-title;
 		align-self: center;
-
-		@include tablet {
-			grid-column: 1 / -1;
+		@media (max-width: 1240px) {
+			font-family: $font-M-Medium;
+			font-size: $font-size-xlg;
+		}
+		@media (max-width: 768px) {
+			font-family: $font-M-SemiBold;
+		font-size: $font-size-title-H3;
+		}
+		@media (max-width: 540px) {
+			font-family: $font-M-SemiBold;
+		font-size: $font-size-lg;
 		}
 	}
 
 	&__desc {
-		grid-column: 2 / 3;
-		grid-row: 2 / 3;
-		margin: 0;
-		font-size: fluid(20, 16);
-		line-height: 1.6;
-
-		@include tablet {
-			grid-column: 1 / -1;
+		font-family: $font-M-Regular;
+		font-size: $font-size-xlg;
+		margin-left: 58px;
+		@media (max-width: 1240px) {
+			font-size: $font-size-base;
+		}
+		@media (max-width: 768px) {
+			font-size: $font-size-xlg;
+			margin-left: 0;
+		}
+		@media (max-width: 540px) {
+			margin-left: 17px;
+		  font-size: $font-size-sm;
 		}
 	}
 
 	&__visual {
-		flex: 1 1 500px;
-		min-width: 0;
-		flex-shrink: 0;
-
-		@include tablet {
-			order: -1;
-			flex: 1 1 auto;
+		width: 578px;
+		height: 360px;
+		@media (max-width: 1240px) {
+			width: auto;
+			height: auto;
 		}
 	}
-
 	&--reversed {
 		.how-it-works-block__content {
 			flex-direction: row-reverse;
-
-			@include tablet {
-				flex-direction: column;
-			}
-		}
-
-		.how-it-works-block__text {
-			margin-right: auto;
-			text-align: left;
-
-			@include tablet {
-				text-align: center;
-				margin-right: 0;
-			}
-		}
-
-		.how-it-works-block__arrow {
-			transform: scaleX(-1);
-			left: 140px;
+		
+		@media (max-width: 990px) {
+			flex-direction: column;
 		}
 	}
-
+	}
 	&__arrow {
 		position: absolute;
-		top: 35%;
-		left: 30px;
-		width: 570px;
+		top: 108px;
+    left: 40px;
+		width: 528px;
 		height: 203px;
 		z-index: 5;
-
-		path {
-			stroke: #A446CC !important;
+		@media (max-width: 1240px) {
+			height: 142px;
 		}
-
-		@include tablet {
+		@media (max-width: 1024px) {
+    	width: 439px;
+		}
+		@media (max-width: 990px) {
 			display: none;
 		}
+
+    &--left {
+			left: 289px;
+   		width: 373px;
+   		height: 203px;
+			@media (max-width: 1240px) {
+			height: 142px;
+		  }
+			@media (max-width: 1180px) {
+				height: 142px;
+			  left: 210px;
+    		width: 253px;
+		  }
+    }
 	}
 }

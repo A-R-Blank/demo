@@ -1,4 +1,3 @@
-// minista.config.ts
 import { defineConfig } from "minista"
 import path from 'path'
 

@@ -1,8 +1,13 @@
+@import '../../styles/main.scss';
+
 .contact-form {
     width: 100%;
 
     &__row {
         margin-bottom: 20px;
+        @media (max-width: 768px) {
+            margin-bottom: 12px;
+        }
 
         &--full-width {
             width: 100%;
@@ -13,9 +18,9 @@
             gap: 20px;
             align-items: center;
 
-            @include mobile {
+            @media (max-width: 800px) {
                 flex-direction: column;
-                gap: 15px;
+                gap: 20px;
                 align-items: stretch;
             }
         }
@@ -36,13 +41,13 @@
     &__input,
     &__textarea {
         width: 100%;
-        padding: 40px 40px;
+        padding: 30px 40px;
         border: 2px solid var(--color-gray-light);
-        border-radius: var(--border-radius-xs);
-        font-size: 20px;
-        font-weight: 400;
-        font-family: inherit;
+        border-radius: var(--border-radius-xxs);
+        font-family: $font-M-Regular;
+        font-size: $font-size-md;
         color: var(--color-text);
+        
 
         &:focus {
             outline: none;
@@ -50,35 +55,37 @@
         }
 
         &::placeholder {
-            color: rgba(219, 214, 221, 1);
+            color: #8F8F8F;
         }
     }
 
     &__textarea {
         min-height: 280px;
         resize: vertical;
+        @media (max-width:768px) {
+            min-height: 220px;
+        }
     }
 
     &__input {
         min-height: 94px;
         resize: vertical;
+        border-radius: 30px;
     }
 
 
     &__submit {
-        flex: 0 0 277px;
-        padding: 15px 20px;
+        height: 94px;
+        min-width: 258px;
         background-color: var(--color-violet);
         color: var(--color-text);
         border-radius: var(--border-radius-xs);
-        font-size: 18px;
-        font-family: 'MontserratAlternates';
+        font-size: $font-size-base;
+        font-family: $font-MA-SemiBold;
         font-weight: 500;
         cursor: pointer;
         border: var(--border);
         transition: background-color 0.3s ease;
-        // height: fit-content;
-        min-height: 94px;
         resize: vertical;
         display: flex;
         align-items: center;
@@ -89,10 +96,10 @@
             background-color: var(--color-violet-accent);
         }
 
-        @include mobile {
-            flex: 0 0 auto;
-            width: 100%;
-            padding: 18px;
+     
+
+        @media (max-width: 768px) {
+          font-size: $font-size-md;  
         }
     }
 }

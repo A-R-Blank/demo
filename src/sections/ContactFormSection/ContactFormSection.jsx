@@ -10,8 +10,8 @@ const ContactFormSection = () => {
   const sectionDescription = (
     <p className="contact-form-section__subtitle">
       Пишите нам на почту{' '}
-      <span className="contact-form-section__highlight">
-        <a href="mailto:lad-academy@lad24.ru">lad-academy@lad24.ru</a>
+      <span className="contact-form-section__mail">
+        <a className='contact-form-section__mail-link' href="mailto:lad-academy@lad24.ru">lad-academy@lad24.ru</a>
       </span>
     </p>
   )
@@ -26,7 +26,7 @@ const ContactFormSection = () => {
       id="contact"
     >
       <div className="contact-form-section__form-wrapper">
-        <ContactForm />
+      <ContactForm />
       </div>
     </Section>
   );

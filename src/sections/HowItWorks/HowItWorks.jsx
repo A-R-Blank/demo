@@ -11,6 +11,7 @@ const HowItWorks = () => {
       ariaLabel="Как это работает?"
       title="Как это работает?"
       id="how-it-works"
+      hasContainer = {false}
     >
       <div  className="how-it-works__blocks">
         {howItWorksSteps.map((step, index) => (

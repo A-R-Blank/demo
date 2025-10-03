@@ -9,7 +9,6 @@
     border-bottom: var(--border) solid transparent;
     animation-name: scrolling-header;
     animation-fill-mode: both;
-    // animation-timeline: scroll();
     animation-range: 0 100px;
 
     @keyframes scrolling-header {

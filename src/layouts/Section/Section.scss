@@ -1,23 +1,25 @@
+@import '../../styles/main.scss';
+
 .section {
-	padding: var(--section-padding-y) 0;
-	margin-bottom: fluid(120, 50);
+	margin-bottom: 120px;
+	@media (max-width:1024px) {
+		margin-bottom: 120px;
+	}
+	@media (max-width:768px) {
+		margin-bottom: 100px;
+	}
+	@media (max-width:375px) {
+		margin-bottom: 80px;
+	}
 
 	&__inner {
 		display: flex;
 		flex-direction: column;
-		gap: 60px;
 	}
 
 	&--header-two-columns {
 		.section__header {
-			display: grid;
-			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 			gap: 60px;
-
-			@include tablet {
-				grid-template-columns: 1fr;
-				gap: 30px;
-			}
 		}
 
 		.section__description {
@@ -30,7 +32,24 @@
 	}
 
 	&__title {
-		margin: 0;
+		margin-bottom: 60px;
+		font-family: $font-M-SemiBold;
+		font-size: $font-size-giant-plus;
+
+		 @media (max-width: 1190px) {
+      font-size: $font-size-jumbo;
+    }
+
+    @media (max-width: 990px) {
+      margin-bottom: 20px;
+      font-size: $font-size-heading;
+			margin-bottom: 50px;
+    }
+
+    @media (max-width: 400px) {
+			margin-bottom: 40px;
+			font-size: $font-size-title;
+		}
 	}
 
 	&__description {
