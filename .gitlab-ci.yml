@@ -1,0 +1,210 @@
+# GitLab CI/CD конфигурация для проверки сборки проекта
+# Gesture Recognition Project
+
+stages:
+  - install
+  - lint
+  - build
+  - test
+
+# Кэширование node_modules для ускорения сборки
+cache:
+  key:
+    files:
+      - package-lock.json
+      - app/package-lock.json
+  paths:
+    - node_modules/
+    - app/node_modules/
+    - .npm/
+
+# Переменные по умолчанию
+variables:
+  NPM_CONFIG_CACHE: "$CI_PROJECT_DIR/.npm"
+
+# Шаблон для Node.js окружения (Shell runner)
+.node_template:
+  tags:
+    - shell
+  before_script:
+    - node --version
+    - npm --version
+
+# ==================== INSTALL ====================
+
+install:root:
+  extends: .node_template
+  stage: install
+  script:
+    - echo "📦 Установка зависимостей корневого проекта (Landing Page)..."
+    - npm ci --prefer-offline --no-audit
+  artifacts:
+    paths:
+      - node_modules/
+    expire_in: 1 hour
+  only:
+    changes:
+      - package.json
+      - package-lock.json
+      - src/**/*
+      - public/**/*
+      - .gitlab-ci.yml
+
+install:app:
+  extends: .node_template
+  stage: install
+  script:
+    - echo "📦 Установка зависимостей React приложения..."
+    - cd app
+    - npm ci --prefer-offline --no-audit
+  artifacts:
+    paths:
+      - app/node_modules/
+    expire_in: 1 hour
+  only:
+    changes:
+      - app/package.json
+      - app/package-lock.json
+      - app/src/**/*
+      - .gitlab-ci.yml
+
+# ==================== LINT ====================
+
+lint:app:
+  extends: .node_template
+  stage: lint
+  needs:
+    - install:app
+  script:
+    - echo "🔍 Проверка кода ESLint в React приложении..."
+    - cd app
+    - npm run lint
+  allow_failure: true
+  only:
+    changes:
+      - app/src/**/*
+      - app/eslint.config.js
+      - .gitlab-ci.yml
+
+# ==================== BUILD ====================
+
+build:landing:
+  extends: .node_template
+  stage: build
+  needs:
+    - install:root
+  script:
+    - echo "🏗️ Сборка Landing Page (Minista)..."
+    - npm run build --if-present
+  artifacts:
+    paths:
+      - dist/
+    expire_in: 1 week
+    reports:
+      dotenv: build-landing.env
+  after_script:
+    - echo "BUILD_LANDING_STATUS=success" > build-landing.env
+    - echo "✅ Landing Page собран успешно"
+    - du -sh dist/ 2>/dev/null || echo "Папка dist не создана"
+  only:
+    changes:
+      - package.json
+      - src/**/*
+      - public/**/*
+      - minista.config.js
+      - .gitlab-ci.yml
+
+build:app:
+  extends: .node_template
+  stage: build
+  needs:
+    - install:app
+  script:
+    - echo "🏗️ Сборка React приложения (Vite)..."
+    - cd app
+    - npm run build
+  artifacts:
+    paths:
+      - app/dist/
+    expire_in: 1 week
+    reports:
+      dotenv: build-app.env
+  after_script:
+    - cd app
+    - echo "BUILD_APP_STATUS=success" > ../build-app.env
+    - echo "✅ React App собран успешно"
+    - du -sh dist/ 2>/dev/null || echo "Папка dist не создана"
+  only:
+    changes:
+      - app/package.json
+      - app/src/**/*
+      - app/vite.config.js
+      - .gitlab-ci.yml
+
+# ==================== TEST BUILD ====================
+
+test:build-size:
+  extends: .node_template
+  stage: test
+  needs:
+    - build:landing
+    - build:app
+  script:
+    - echo "📊 Анализ размера сборки..."
+    - echo "=== Landing Page ==="
+    - du -sh dist/ 2>/dev/null || echo "Landing не собран"
+    - find dist/ -type f -name "*.js" -exec du -h {} \; 2>/dev/null | sort -h || true
+    - echo ""
+    - echo "=== React App ==="
+    - du -sh app/dist/ 2>/dev/null || echo "App не собран"
+    - find app/dist/ -type f -name "*.js" -exec du -h {} \; 2>/dev/null | sort -h || true
+    - echo ""
+    - echo "✅ Анализ размера завершен"
+  allow_failure: true
+
+test:build-structure:
+  extends: .node_template
+  stage: test
+  needs:
+    - build:landing
+    - build:app
+  script:
+    - echo "🔍 Проверка структуры сборки..."
+    - echo "=== Проверка Landing Page ==="
+    - test -d dist && echo "✅ dist/ существует" || (echo "❌ dist/ не найдена" && exit 1)
+    - test -f dist/index.html && echo "✅ index.html найден" || (echo "❌ index.html не найден" && exit 1)
+    - echo ""
+    - echo "=== Проверка React App ==="
+    - test -d app/dist && echo "✅ app/dist/ существует" || (echo "❌ app/dist/ не найдена" && exit 1)
+    - test -f app/dist/index.html && echo "✅ app/index.html найден" || (echo "❌ app/index.html не найден" && exit 1)
+    - echo ""
+    - echo "✅ Структура сборки корректна"
+
+# ==================== FULL BUILD ====================
+
+# Полная сборка для деплоя (объединяет landing + app)
+build:full:
+  extends: .node_template
+  stage: build
+  needs:
+    - install:root
+    - install:app
+  script:
+    - echo "🚀 Полная сборка проекта (Landing + App)..."
+    - npm run build
+  artifacts:
+    name: "gesture-recognition-$CI_COMMIT_REF_NAME-$CI_COMMIT_SHORT_SHA"
+    paths:
+      - dist/
+    expire_in: 1 month
+  after_script:
+    - echo "📦 Содержимое итоговой сборки:"
+    - ls -lah dist/ || echo "dist/ не найдена"
+    - echo ""
+    - echo "✅ Полная сборка завершена"
+  only:
+    - main
+    - master
+    - develop
+    - tags
+
