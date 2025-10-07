@@ -1,0 +1,38 @@
+# Node modules
+node_modules
+app/node_modules
+.npm
+
+# Build output
+dist
+app/dist
+
+# Git
+.git
+.gitignore
+
+# CI/CD
+.gitlab-ci.yml
+
+# Development
+*.log
+npm-debug.log*
+.env
+.env.local
+.env.*.local
+
+# IDE
+.vscode
+.idea
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temp
+*.tmp
+*.temp
+

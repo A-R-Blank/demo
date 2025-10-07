@@ -55,3 +55,7 @@ coverage
 
 # CI/CD artifacts (optional)
 *.env
+
+# Docker
+*.dockerignore.bak
+docker-compose.override.yml

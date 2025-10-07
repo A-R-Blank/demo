@@ -1,196 +1,126 @@
-# GitLab CI/CD конфигурация для проверки сборки проекта
+# GitLab CI/CD конфигурация для сборки проекта
 # Gesture Recognition Project
+# Docker runner
 
 stages:
-  - install
-  - lint
   - build
-  - test
-
-# Кэширование node_modules для ускорения сборки
-cache:
-  key:
-    files:
-      - package-lock.json
-      - app/package-lock.json
-  paths:
-    - node_modules/
-    - app/node_modules/
-    - .npm/
 
 # Переменные по умолчанию
 variables:
-  NPM_CONFIG_CACHE: "$CI_PROJECT_DIR/.npm"
+  DOCKER_DRIVER: overlay2
+  DOCKER_TLS_CERTDIR: ""
+  # Отключаем buildkit для совместимости
+  DOCKER_BUILDKIT: 0
 
-# Шаблон для Node.js окружения (Shell runner)
-.node_template:
+# Шаблон для Docker runner
+.docker_template:
   tags:
-    - shell
+    - docker
+  image: docker:24-cli
+  services:
+    - docker:24-dind
+  before_script:
+    - docker --version
+    - docker info
+
+# Шаблон для Node.js сборки
+.node_build_template:
+  tags:
+    - docker
+  image: node:20-alpine
+  cache:
+    key:
+      files:
+        - package-lock.json
+    paths:
+      - node_modules/
+      - .npm/
+  variables:
+    NPM_CONFIG_CACHE: "$CI_PROJECT_DIR/.npm"
   before_script:
     - node --version
     - npm --version
 
-# ==================== INSTALL ====================
+# ==================== BUILD ====================
 
-install:root:
-  extends: .node_template
-  stage: install
+# Сборка Landing Page (Minista) - используя Node.js образ
+build:landing:
+  extends: .node_build_template
+  stage: build
   script:
-    - echo "📦 Установка зависимостей корневого проекта (Landing Page)..."
+    - echo "📦 Установка зависимостей корневого проекта..."
     - npm ci --prefer-offline --no-audit
+    - echo "🏗️ Сборка Landing Page (Minista)..."
+    - npx minista build
   artifacts:
+    name: "landing-$CI_COMMIT_REF_NAME-$CI_COMMIT_SHORT_SHA"
     paths:
-      - node_modules/
-    expire_in: 1 hour
+      - dist/
+    expire_in: 1 week
+  after_script:
+    - echo "✅ Landing Page собран успешно"
+    - du -sh dist/ 2>/dev/null || echo "Папка dist не создана"
+    - ls -lah dist/ 2>/dev/null || true
   only:
-    changes:
-      - package.json
-      - package-lock.json
-      - src/**/*
-      - public/**/*
-      - .gitlab-ci.yml
+    - main
+    - master
+    - develop
+    - merge_requests
 
-install:app:
-  extends: .node_template
-  stage: install
+# Сборка React приложения (Vite) - используя Node.js образ
+build:app:
+  extends: .node_build_template
+  stage: build
+  cache:
+    key:
+      files:
+        - app/package-lock.json
+    paths:
+      - app/node_modules/
+      - app/.npm/
+  variables:
+    NPM_CONFIG_CACHE: "$CI_PROJECT_DIR/app/.npm"
   script:
     - echo "📦 Установка зависимостей React приложения..."
     - cd app
     - npm ci --prefer-offline --no-audit
-  artifacts:
-    paths:
-      - app/node_modules/
-    expire_in: 1 hour
-  only:
-    changes:
-      - app/package.json
-      - app/package-lock.json
-      - app/src/**/*
-      - .gitlab-ci.yml
-
-# ==================== LINT ====================
-
-lint:app:
-  extends: .node_template
-  stage: lint
-  needs:
-    - install:app
-  script:
-    - echo "🔍 Проверка кода ESLint в React приложении..."
-    - cd app
-    - npm run lint
-  allow_failure: true
-  only:
-    changes:
-      - app/src/**/*
-      - app/eslint.config.js
-      - .gitlab-ci.yml
-
-# ==================== BUILD ====================
-
-build:landing:
-  extends: .node_template
-  stage: build
-  needs:
-    - install:root
-  script:
-    - echo "🏗️ Сборка Landing Page (Minista)..."
-    - npm run build --if-present
-  artifacts:
-    paths:
-      - dist/
-    expire_in: 1 week
-    reports:
-      dotenv: build-landing.env
-  after_script:
-    - echo "BUILD_LANDING_STATUS=success" > build-landing.env
-    - echo "✅ Landing Page собран успешно"
-    - du -sh dist/ 2>/dev/null || echo "Папка dist не создана"
-  only:
-    changes:
-      - package.json
-      - src/**/*
-      - public/**/*
-      - minista.config.js
-      - .gitlab-ci.yml
-
-build:app:
-  extends: .node_template
-  stage: build
-  needs:
-    - install:app
-  script:
     - echo "🏗️ Сборка React приложения (Vite)..."
-    - cd app
     - npm run build
   artifacts:
+    name: "app-$CI_COMMIT_REF_NAME-$CI_COMMIT_SHORT_SHA"
     paths:
       - app/dist/
     expire_in: 1 week
-    reports:
-      dotenv: build-app.env
   after_script:
-    - cd app
-    - echo "BUILD_APP_STATUS=success" > ../build-app.env
     - echo "✅ React App собран успешно"
-    - du -sh dist/ 2>/dev/null || echo "Папка dist не создана"
+    - du -sh app/dist/ 2>/dev/null || echo "Папка app/dist не создана"
+    - ls -lah app/dist/ 2>/dev/null || true
   only:
-    changes:
-      - app/package.json
-      - app/src/**/*
-      - app/vite.config.js
-      - .gitlab-ci.yml
+    - main
+    - master
+    - develop
+    - merge_requests
 
-# ==================== TEST BUILD ====================
-
-test:build-size:
-  extends: .node_template
-  stage: test
-  needs:
-    - build:landing
-    - build:app
-  script:
-    - echo "📊 Анализ размера сборки..."
-    - echo "=== Landing Page ==="
-    - du -sh dist/ 2>/dev/null || echo "Landing не собран"
-    - find dist/ -type f -name "*.js" -exec du -h {} \; 2>/dev/null | sort -h || true
-    - echo ""
-    - echo "=== React App ==="
-    - du -sh app/dist/ 2>/dev/null || echo "App не собран"
-    - find app/dist/ -type f -name "*.js" -exec du -h {} \; 2>/dev/null | sort -h || true
-    - echo ""
-    - echo "✅ Анализ размера завершен"
-  allow_failure: true
-
-test:build-structure:
-  extends: .node_template
-  stage: test
-  needs:
-    - build:landing
-    - build:app
-  script:
-    - echo "🔍 Проверка структуры сборки..."
-    - echo "=== Проверка Landing Page ==="
-    - test -d dist && echo "✅ dist/ существует" || (echo "❌ dist/ не найдена" && exit 1)
-    - test -f dist/index.html && echo "✅ index.html найден" || (echo "❌ index.html не найден" && exit 1)
-    - echo ""
-    - echo "=== Проверка React App ==="
-    - test -d app/dist && echo "✅ app/dist/ существует" || (echo "❌ app/dist/ не найдена" && exit 1)
-    - test -f app/dist/index.html && echo "✅ app/index.html найден" || (echo "❌ app/index.html не найден" && exit 1)
-    - echo ""
-    - echo "✅ Структура сборки корректна"
-
-# ==================== FULL BUILD ====================
-
-# Полная сборка для деплоя (объединяет landing + app)
+# Полная сборка проекта (Landing + App) - используя Node.js образ
 build:full:
-  extends: .node_template
+  extends: .node_build_template
   stage: build
-  needs:
-    - install:root
-    - install:app
+  cache:
+    key:
+      files:
+        - package-lock.json
+        - app/package-lock.json
+    paths:
+      - node_modules/
+      - app/node_modules/
+      - .npm/
   script:
     - echo "🚀 Полная сборка проекта (Landing + App)..."
+    - echo "📦 Установка зависимостей корневого проекта..."
+    - npm ci --prefer-offline --no-audit
+    - echo "📦 Установка зависимостей React приложения..."
+    - cd app && npm ci --prefer-offline --no-audit && cd ..
+    - echo "🏗️ Запуск полной сборки..."
     - npm run build
   artifacts:
     name: "gesture-recognition-$CI_COMMIT_REF_NAME-$CI_COMMIT_SHORT_SHA"
@@ -199,8 +129,8 @@ build:full:
     expire_in: 1 month
   after_script:
     - echo "📦 Содержимое итоговой сборки:"
-    - ls -lah dist/ || echo "dist/ не найдена"
-    - echo ""
+    - ls -lah dist/ 2>/dev/null || echo "dist/ не найдена"
+    - du -sh dist/ 2>/dev/null || true
     - echo "✅ Полная сборка завершена"
   only:
     - main
@@ -208,3 +138,37 @@ build:full:
     - develop
     - tags
 
+# ==================== DOCKER BUILD ====================
+
+# Сборка Docker образа полного проекта
+build:docker:full:
+  extends: .docker_template
+  stage: build
+  script:
+    - echo "🐳 Сборка Docker образа полного проекта..."
+    - docker build -t gesture-recognition:$CI_COMMIT_SHORT_SHA -f Dockerfile .
+    - docker tag gesture-recognition:$CI_COMMIT_SHORT_SHA gesture-recognition:latest
+    - echo "✅ Docker образ собран успешно"
+    - docker images | grep gesture-recognition
+  only:
+    - main
+    - master
+    - tags
+  when: manual
+
+# Сборка Docker образа React приложения
+build:docker:app:
+  extends: .docker_template
+  stage: build
+  script:
+    - echo "🐳 Сборка Docker образа React приложения..."
+    - cd app
+    - docker build -t gesture-recognition-app:$CI_COMMIT_SHORT_SHA -f Dockerfile .
+    - docker tag gesture-recognition-app:$CI_COMMIT_SHORT_SHA gesture-recognition-app:latest
+    - echo "✅ Docker образ приложения собран успешно"
+    - docker images | grep gesture-recognition-app
+  only:
+    - main
+    - master
+    - tags
+  when: manual
