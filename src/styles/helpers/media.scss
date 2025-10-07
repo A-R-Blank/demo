@@ -28,7 +28,7 @@ $mobile-s: 375px;
 }
 
 @mixin mobile-above{
-    @media (width > $mobile) {
+    @media (width > 890px) {
         @content;
     }
 }

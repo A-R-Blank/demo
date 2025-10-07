@@ -15,7 +15,7 @@ const Logo = (props) => {
         >
             <img 
                 src="/logo.svg" 
-                alt=""
+                alt="Логотип"
                 width={125}
                 height={48}
                 className="logo__image" 

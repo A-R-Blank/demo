@@ -4,8 +4,8 @@ const Screen = ({ imageSrc, content }) => {
   return (
     <div className="screen">
       <div className="screen__inner">
-        <div className="screen__close" >
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+        <div className="screen__close">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
             <path d="M18 6L6 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
             <path d="M6 6L18 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
           </svg>
@@ -14,8 +14,10 @@ const Screen = ({ imageSrc, content }) => {
         <div className="screen__media">
           <div
             className="screen__image"
-            style={{ backgroundImage: `url(${imageSrc})` }}
-          />
+            style={{'--desktop-img': `url(${imageSrc.desktop})`,
+              '--mobile-img': `url(${imageSrc.mobile})`
+            }}
+          ></div>
         </div>
 
         <div className="screen__text">

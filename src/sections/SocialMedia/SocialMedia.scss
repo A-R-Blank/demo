@@ -1,43 +1,129 @@
+@import '../../styles/main.scss';
+
+.section__inner {
+  height: 100%;
+}
+
 .social-media {
+  display: flex;
+  height: 756px;
+  background-color: var(--color-yellow);
+  border-radius: 90px;
+  padding: 60px;
 
-  .banner-card__title {
-    margin-bottom: 50px;
+  @media (max-width: 1190px) {
+    height: 570px;
+    border-radius: 60px;
   }
 
-  .banner-card__text {
-    margin-bottom: auto;
+  @media (max-width: 990px) {
+    padding: 40px;
+    height: 927px;
   }
 
-  .social-media__image {
-    width: 510px;
-    height: 640px;
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: cover;
-    border-radius: var(--border-radius-xs);
-    align-self: center;
-
-    @include mobile {}
+  @media (max-width: 520px) {
+    height: auto;
   }
 
-  .social-media__links {
+  &__columns {
+    height: 100%;
     display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: 28px;
+    gap: 40px;
 
-    @include mobile {
-      gap: 20px;
+    @media (max-width: 990px) {
+      flex-direction: column;
+      gap: 30px;
     }
   }
 
-  .social-media__link {
-    text-decoration: none;
-    color: inherit;
+  &__left-column {
+    flex: 1;
+    height: 100%;
+
+    @media (max-width: 990px) {
+      display: contents;
+    }
   }
 
-  .social-media__icon {
-    display: block;
+  &__right-column {
+    flex: 1;
+    height: 100%;
+
+    @media (max-width: 990px) {
+      display: contents;
+    }
+  }
+
+  &__title {
+    font-family: $font-M-SemiBold;
+    font-size: $font-size-giant-plus;
+    margin-bottom: 50px;
+    line-height: 1.3;
+
+    @media (max-width: 1190px) {
+      font-size: $font-size-jumbo;
+    }
+
+    @media (max-width: 990px) {
+      order: 1;
+      margin-bottom: 0;
+      font-size: $font-size-heading;
+    }
+
+    @media (max-width: 520px) {
+      font-size: $font-size-title;
+    }
+  }
+
+  &__text {
+    font-family: $font-M-Regular;
+    font-size: $font-size-md;
+    margin-bottom: 324px;
+
+    @media (max-width: 1190px) {
+      margin-bottom: 118px;
+    }
+
+    @media (max-width: 990px) {
+      order: 3;
+      margin-bottom: 0;
+      font-size: $font-size-sm;
+    }
+  }
+
+  &__links {
+    display: flex;
+    gap: 28px;
+
+    @media (max-width: 990px) {
+      order: 4;
+      width: 168px;
+      gap: 24px;
+    }
+  }
+
+  &__img-wrapper {
+    width: 100%;
+
+    @media (max-width: 1190px) {
+      height: 100%;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    @media (max-width: 990px) {
+      height: 594px;
+      order: 2;
+      justify-content: center;
+    }
+
+    @media (max-width: 520px) {
+      height: auto;
+    }
+  }
+
+  &__img {
+    width: auto;
+    height: 100%;
   }
 }

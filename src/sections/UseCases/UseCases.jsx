@@ -1,6 +1,6 @@
 import Section from '@/layouts/Section';
 import Card from '@/components/Card';
-import './UseCases.scss'; 
+import './UseCases.scss';
 
 const UseCases = () => {
   const cardData = [
@@ -21,23 +21,15 @@ const UseCases = () => {
     },
   ];
 
-  const sectionTitle = (
-    <>Где использовать?</>
-  );
-
-  const sectionDescription = (
-    <div className="use-cases__subtitle">
-      Dialog помогает в самых разных ситуациях
-    </div>
-  );
+  const sectionTitle = <>Где использовать?</>;
 
   return (
     <Section
-      className="use-cases" 
-      ariaLabel="Где использовать?" 
-      title={sectionTitle} 
-      description={sectionDescription} 
-      layout="twoColumns" 
+      className="use-cases"
+      ariaLabel="Где использовать?"
+      title={sectionTitle}
+      layout="twoColumns"
+      hasContainer={false}
     >
       <div className="use-cases__cards">
         {cardData.map((item) => (
@@ -46,7 +38,7 @@ const UseCases = () => {
             className="use-cases__card"
             title={item.title}
             text={item.text}
-            variant="default" 
+            variant="default"
             isBordered={true}
           />
         ))}

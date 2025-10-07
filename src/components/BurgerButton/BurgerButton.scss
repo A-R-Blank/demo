@@ -1,48 +1,17 @@
+@import '../../styles/main.scss';
+
 .burger-button {
 	@include flex-center(true);
-	@include square(48px);
+	border: none;
 
 	padding: 0;
-	background-color: var(--color-orange);
-	// border: var(--border-width-m) solid var(--color-black-15);
-	// border-radius: var(--border-radius-xs);
 
 	@include hover {
-		background-color: var(--color-orange);
-		// border-color: transparent;
 	}
 
-	&.is-active {
-		.burger-button__line {
-			stroke-dasharray: 90 207;
-			stroke-dashoffset: -134;
-
-			&--2 {
-				stroke-dasharray: 1 60;
-				stroke-dashoffset: -30;
-			}
-		}
-	}
-
-	&:not(.is-active) {
-		.burger-button__line--3 {
-			stroke-dasharray: 30 207;
-			stroke-dashoffset: -30;
-		}
-	}
-
-	&__line {
-		fill: none;
-		stroke: var(--color-text);
-		stroke-width: 6;
-		stroke-linecap: round;
-		stroke-dasharray: 60 207;
-		transition:
-			stroke-dasharray var(--transition-duration-longer) cubic-bezier(0.4, 0, 0.2, 1),
-			stroke-dashoffset var(--transition-duration-longer) cubic-bezier(0.4, 0, 0.2, 1);
-
-		&--2 {
-			stroke-dasharray: 60 60;
-		}
+	&_text {
+		margin-left: 10px;
+		font-family: $font-M-Regular;
+		font-size: $font-size-md;
 	}
 }
