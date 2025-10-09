@@ -1,7 +1,7 @@
 version: '3.8'
 
 services:
-  # Landing Page + App (полная сборка)
+  # Production режим для Minista landing page
   web:
     build:
       context: .
@@ -12,18 +12,7 @@ services:
     container_name: gesture-recognition-web
     restart: unless-stopped
 
-  # Только React приложение
-  app:
-    build:
-      context: ./app
-      dockerfile: Dockerfile
-      target: production
-    ports:
-      - "8081:80"
-    container_name: gesture-recognition-app
-    restart: unless-stopped
-
-  # Development режим для landing
+ # Development режим для Minista landing page
   dev-landing:
     image: node:20-alpine
     working_dir: /app
@@ -34,20 +23,6 @@ services:
       - "5173:5173"
     command: npm run dev
     container_name: gesture-recognition-dev-landing
-    profiles:
-      - dev
-
-  # Development режим для app
-  dev-app:
-    image: node:20-alpine
-    working_dir: /app
-    volumes:
-      - ./app:/app
-      - /app/node_modules
-    ports:
-      - "5174:5173"
-    command: npm run dev
-    container_name: gesture-recognition-dev-app
     profiles:
       - dev
 

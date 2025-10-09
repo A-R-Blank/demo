@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "minista",
     "start": "minista",
-    "build": "minista build && cd app && npm run build && cp -r dist ../dist/app",
+    "build": "minista build",
     "preview": "minista preview"
   },
   "prettier": {

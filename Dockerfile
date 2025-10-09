@@ -1,4 +1,4 @@
-# Dockerfile для сборки полного проекта (Landing + App)
+# Dockerfile для сборки Minista landing page
 # Используется для GitLab CI/CD
 
 # Stage 1: Build
@@ -6,34 +6,26 @@ FROM node:20-alpine AS builder
 
 WORKDIR /app
 
-# Копируем package.json и package-lock.json корневого проекта
+# Копируем package.json и package-lock.json
 COPY package*.json ./
 
-# Устанавливаем зависимости корневого проекта
+# Устанавливаем зависимости
 RUN npm ci --prefer-offline --no-audit
 
-# Копируем package.json React приложения
-COPY app/package*.json ./app/
-
-# Устанавливаем зависимости React приложения
-RUN cd app && npm ci --prefer-offline --no-audit
-
-# Копируем исходный код
+# Копируем исходники
 COPY . .
 
-# Собираем проект (Landing + App)
+# Собираем Minista landing page
 RUN npm run build
 
-# Stage 2: Nginx для продакшена (опционально)
+# Stage 2: Nginx для продакшена
 FROM nginx:alpine AS production
 
 # Копируем собранные файлы
 COPY --from=builder /app/dist /usr/share/nginx/html
 
-# Копируем конфигурацию nginx (если нужно)
-# COPY nginx.conf /etc/nginx/nginx.conf
-
+# Экспонируем порт
 EXPOSE 80
 
+# Запускаем Nginx
 CMD ["nginx", "-g", "daemon off;"]
-

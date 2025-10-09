@@ -43,14 +43,14 @@ variables:
 
 # ==================== BUILD ====================
 
-# Сборка Landing Page (Minista) - используя Node.js образ
+# Сборка Minista landing page
 build:landing:
   extends: .node_build_template
   stage: build
   script:
     - echo "📦 Установка зависимостей корневого проекта..."
     - npm ci --prefer-offline --no-audit
-    - echo "🏗️ Сборка Landing Page (Minista)..."
+    - echo "🏗️ Сборка Minista landing page..."
     - npx minista build
   artifacts:
     name: "landing-$CI_COMMIT_REF_NAME-$CI_COMMIT_SHORT_SHA"
@@ -58,7 +58,7 @@ build:landing:
       - dist/
     expire_in: 1 week
   after_script:
-    - echo "✅ Landing Page собран успешно"
+    - echo "✅ Minista landing page собран успешно"
     - du -sh dist/ 2>/dev/null || echo "Папка dist не создана"
     - ls -lah dist/ 2>/dev/null || true
   only:
@@ -66,107 +66,19 @@ build:landing:
     - master
     - develop
     - merge_requests
-
-# Сборка React приложения (Vite) - используя Node.js образ
-build:app:
-  extends: .node_build_template
-  stage: build
-  cache:
-    key:
-      files:
-        - app/package-lock.json
-    paths:
-      - app/node_modules/
-      - app/.npm/
-  variables:
-    NPM_CONFIG_CACHE: "$CI_PROJECT_DIR/app/.npm"
-  script:
-    - echo "📦 Установка зависимостей React приложения..."
-    - cd app
-    - npm ci --prefer-offline --no-audit
-    - echo "🏗️ Сборка React приложения (Vite)..."
-    - npm run build
-  artifacts:
-    name: "app-$CI_COMMIT_REF_NAME-$CI_COMMIT_SHORT_SHA"
-    paths:
-      - app/dist/
-    expire_in: 1 week
-  after_script:
-    - echo "✅ React App собран успешно"
-    - du -sh app/dist/ 2>/dev/null || echo "Папка app/dist не создана"
-    - ls -lah app/dist/ 2>/dev/null || true
-  only:
-    - main
-    - master
-    - develop
-    - merge_requests
-
-# Полная сборка проекта (Landing + App) - используя Node.js образ
-build:full:
-  extends: .node_build_template
-  stage: build
-  cache:
-    key:
-      files:
-        - package-lock.json
-        - app/package-lock.json
-    paths:
-      - node_modules/
-      - app/node_modules/
-      - .npm/
-  script:
-    - echo "🚀 Полная сборка проекта (Landing + App)..."
-    - echo "📦 Установка зависимостей корневого проекта..."
-    - npm ci --prefer-offline --no-audit
-    - echo "📦 Установка зависимостей React приложения..."
-    - cd app && npm ci --prefer-offline --no-audit && cd ..
-    - echo "🏗️ Запуск полной сборки..."
-    - npm run build
-  artifacts:
-    name: "gesture-recognition-$CI_COMMIT_REF_NAME-$CI_COMMIT_SHORT_SHA"
-    paths:
-      - dist/
-    expire_in: 1 month
-  after_script:
-    - echo "📦 Содержимое итоговой сборки:"
-    - ls -lah dist/ 2>/dev/null || echo "dist/ не найдена"
-    - du -sh dist/ 2>/dev/null || true
-    - echo "✅ Полная сборка завершена"
-  only:
-    - main
-    - master
-    - develop
-    - tags
-
+    
 # ==================== DOCKER BUILD ====================
 
-# Сборка Docker образа полного проекта
-build:docker:full:
+# Сборка Docker образа для Minista landing page
+build:docker:
   extends: .docker_template
   stage: build
   script:
-    - echo "🐳 Сборка Docker образа полного проекта..."
-    - docker build -t gesture-recognition:$CI_COMMIT_SHORT_SHA -f Dockerfile .
-    - docker tag gesture-recognition:$CI_COMMIT_SHORT_SHA gesture-recognition:latest
+    - echo "🐳 Сборка Docker образа..."
+    - docker build -t gesture-recognition-minista:$CI_COMMIT_SHORT_SHA -f Dockerfile .
+    - docker tag gesture-recognition-minista:$CI_COMMIT_SHORT_SHA gesture-recognition-minista:latest
     - echo "✅ Docker образ собран успешно"
-    - docker images | grep gesture-recognition
-  only:
-    - main
-    - master
-    - tags
-  when: manual
-
-# Сборка Docker образа React приложения
-build:docker:app:
-  extends: .docker_template
-  stage: build
-  script:
-    - echo "🐳 Сборка Docker образа React приложения..."
-    - cd app
-    - docker build -t gesture-recognition-app:$CI_COMMIT_SHORT_SHA -f Dockerfile .
-    - docker tag gesture-recognition-app:$CI_COMMIT_SHORT_SHA gesture-recognition-app:latest
-    - echo "✅ Docker образ приложения собран успешно"
-    - docker images | grep gesture-recognition-app
+    - docker images | grep gesture-recognition-minista
   only:
     - main
     - master

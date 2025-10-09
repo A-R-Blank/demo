@@ -2,53 +2,41 @@
 
 ## 📋 Файлы
 
-- `Dockerfile` - сборка полного проекта (Landing + App)
-- `app/Dockerfile` - сборка только React приложения
-- `.dockerignore` - исключения для Docker build
-- `docker-compose.yml` - для локального тестирования
-- `.gitlab-ci.yml` - CI/CD конфигурация для GitLab Runner
+- `Dockerfile` — сборка Minista landing page.
+- `.dockerignore` — исключения для Docker build.
+- `docker-compose.yml` — для локального тестирования.
+- `.gitlab-ci.yml` — CI/CD конфигурация для GitLab Runner.
 
 ## 🚀 Локальное использование
 
 ### Сборка и запуск через Docker Compose
 
 ```bash
-# Сборка и запуск полного проекта (Landing + App)
+# Сборка и запуск Minista landing page
 docker-compose up -d web
-
-# Сборка и запуск только React приложения
-docker-compose up -d app
 
 # Остановка
 docker-compose down
 ```
 
 **Доступ:**
-- Landing Page + App: http://localhost:8080
-- React App: http://localhost:8081
+- Minista landing page: http://localhost:8080
 
 ### Development режим
 
 ```bash
 # Запуск в dev режиме (hot reload)
 docker-compose --profile dev up dev-landing
-docker-compose --profile dev up dev-app
 ```
 
 ### Прямая сборка через Docker
 
 ```bash
-# Сборка полного проекта
+# Сборка Minista landing page
 docker build -t gesture-recognition:latest .
 
 # Запуск
 docker run -p 8080:80 gesture-recognition:latest
-
-# Сборка только React приложения
-cd app
-docker build -t gesture-recognition-app:latest .
-docker run -p 8081:80 gesture-recognition-app:latest
-```
 
 ## 🔧 GitLab CI/CD
 
@@ -59,19 +47,15 @@ Runner должен быть настроен с тегом **`docker`** и по
 ### Доступные джобы
 
 **Автоматические (запускаются при push):**
-- `build:landing` - сборка Landing Page через Node.js образ
-- `build:app` - сборка React App через Node.js образ
-- `build:full` - полная сборка проекта
+- `build:landing` - сборка Minista landing page через Node.js образ.
 
 **Ручные (manual):**
-- `build:docker:full` - сборка Docker образа полного проекта
-- `build:docker:app` - сборка Docker образа React приложения
+- `build:docker` - сборка Docker образа Minista landing page.
 
 ### Артефакты
 
 Все сборки сохраняют артефакты в GitLab:
 - `dist/` - собранный Landing Page
-- `app/dist/` - собранное React приложение
 
 **Срок хранения:**
 - Обычные сборки: 1 неделя
